@@ -1,0 +1,2696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1526">
+
+<title>READY 623 Universal Beta</title>
+
+<link rel="apple-touch-icon" sizes="180x180" href="./ready-icon.png">
+<link rel="icon" type="image/png" href="./ready-icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="READY Beta">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #08111f, #172e49);
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 45px 20px 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 76px);
+  color: #eac66b;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+.tagline {
+  color: #dce5ef;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #14263c;
+  border: 1px solid #b79a56;
+  border-radius: 18px;
+  padding: 28px 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card h2 {
+  color: #eac66b;
+}
+
+.card p {
+  color: #dce5ef;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #eac66b;
+  color: #08111f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffe09a;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.symbol {
+  font-size: 42px;
+}
+
+.notice {
+  background: #0b1526;
+  border-radius: 12px;
+  padding: 16px;
+  color: #dce5ef;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #aab9cb;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+[hidden] {
+  display: none !important;
+}
+form {
+  text-align: left;
+}
+
+form label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #dce5ef;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #52677f;
+  border-radius: 10px;
+  background: #14263c;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: 2px solid #eac66b;
+  outline-offset: 2px;
+}
+
+.dancer-card {
+  background: #14263c;
+  border: 1px solid #b79a56;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 15px;
+}
+
+.dancer-card h3 {
+  color: #eac66b;
+  margin-top: 0;
+}
+
+.secondary-button {
+  background: #263c55;
+  color: white;
+  border: 1px solid #52677f;
+}
+
+.secondary-button:hover {
+  background: #354f6c;
+}
+
+.danger-button {
+  background: #923b42;
+  color: white;
+}
+
+.danger-button:hover {
+  background: #ad4850;
+}
+
+#familyStatus,
+#dancerStatus {
+  color: #eac66b;
+  font-weight: bold;
+}
+#familyRoutines { margin-top: 20px; }
+.practicePlayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+#routinePractice video{width:100%;max-height:360px;background:#0b1526;border-radius:12px}
+.dashboard-panel{margin-top:14px}
+.dashboard-panel summary{cursor:pointer;min-height:44px;align-content:center;font-size:1.1rem;font-weight:750}
+.dashboard-panel summary::marker{color:#eac66b}
+.dashboard-panel summary:focus-visible{outline:2px solid #eac66b;outline-offset:4px;border-radius:4px}
+.dashboard-panel[open]>.dashboard-panel-body{margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>READY 623</h1><p style="color:#eac66b;font-weight:bold">UNIVERSAL BETA</p><p>Testing edition — use fictional family information.</p>
+  <p class="tagline">
+    Every Child. Every Activity. Every Victory.
+  </p>
+</header>
+
+<main>
+
+<section id="home" class="screen">
+
+  <div class="card">
+    <div class="symbol" aria-hidden="true">🏫</div>
+    <h2>Studio Portal</h2>
+    <p>Prepare your dancers. Support your families.</p>
+    <button onclick="show('studio')">
+      Enter Studio Portal
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="symbol" aria-hidden="true">👨‍👩‍👧‍👦</div>
+    <h2>Parent Portal</h2>
+    <p>Organize. Prepare. Stay ready.</p>
+    <button onclick="show('parent')">
+      Enter Parent Portal
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="symbol" aria-hidden="true">🏆</div>
+    <h2>READY ON YOUR OWN 623</h2>
+    <p>Own your preparation. Own your performance.</p>
+    <button onclick="show('dancer')">
+      Enter Dancer Portal
+    </button>
+  </div>
+
+  <div class="card"><h2>Teacher &amp; Choreographer Portal</h2><button onclick="show('teacherPortal')">Enter Teacher Portal</button></div>
+  <div class="card"><h2>Judge’s Portal</h2><button onclick="show('judgePortal')">Enter Judge’s Portal</button></div>
+
+  <div class="notice">
+    <strong>Our Purpose</strong>
+    <p>
+      Helping studios, parents, and dancers prepare
+      with confidence, build responsibility, and
+      reduce unnecessary stress.
+    </p>
+  </div>
+
+</section>
+
+<section id="studio" class="screen card" hidden>
+
+  <h2>Studio Portal</h2>
+
+  <button onclick="show('home')">Home Menu</button>
+
+  <p>Welcome to READY 623 for Dance Studios.</p>
+  <div class="notice">
+    <label for="previewStudio">Studio workspace</label>
+    <select id="previewStudio"></select>
+    <form id="previewStudioForm">
+      <label for="previewStudioName">Studio name</label>
+      <input id="previewStudioName" required maxlength="100">
+      <button>Add Demo Studio</button>
+    </form>
+    <h3>Teacher Access Requests</h3><div id="teacherRequests"></div>
+    <button type="button" onclick="openJudgeDirectory('studio')">Find a Judge</button>
+  </div>
+  <section class="notice">
+    <h3>Studio Routines</h3>
+    <p>This preview publishes to dancer profiles saved in this browser.</p>
+    <form id="studioRoutineForm">
+      <label for="studioRoutineReviewer">Designated teacher or choreographer</label>
+      <select id="studioRoutineReviewer"></select>
+      <label for="studioRoutineName">Routine name</label>
+      <input id="studioRoutineName" required maxlength="100">
+      <label for="studioCostumes">Costumes and accessories</label>
+      <textarea id="studioCostumes" rows="4" maxlength="4000" placeholder="One item per line"></textarea>
+      <label for="studioPracticeFiles">Upload practice videos</label>
+      <input id="studioPracticeFiles" type="file" accept="video/*,.mp4,.mov,.webm,.m4v" multiple>
+      <p id="studioAttachedVideos"></p>
+      <label for="studioRoutineVideos">Practice video links (optional)</label>
+      <textarea id="studioRoutineVideos" rows="3" maxlength="4000" placeholder="One direct HTTPS video link per line"></textarea>
+      <fieldset><legend>Dancer roster</legend><div id="studioRoster"></div></fieldset>
+      <button id="publishStudioRoutineButton" type="submit">Publish Routine</button>
+      <button type="button" id="studioRoutineCancel" hidden>Cancel edit</button>
+      <p id="studioRoutineStatus" role="status"></p>
+    </form>
+    <div id="publishedStudioRoutines"></div>
+  </section>
+
+  <div class="notice">
+    <h3>Coming Features</h3>
+    <p>Competition Schedules</p>
+    <p>Team Preparation Checklists</p>
+    <p>Family Announcements</p>
+    <p>Important Deadlines</p>
+  </div>
+
+  <button onclick="show('home')">Home Menu</button>
+
+</section>
+
+
+<section id="parent" class="screen card" hidden>
+
+  <h2>Parent Dashboard</h2>
+
+  <button onclick="show('home')">Home Menu</button>
+
+  <p>Welcome to your family preparation center.</p>
+  <button type="button" onclick="openJudgeDirectory('parent')">Find a Judge</button>
+
+  <details class="notice dashboard-panel">
+    
+<summary>Guardian Names</summary>
+<div class="dashboard-panel-body">
+
+<p>Add the guardians responsible for your dancers.</p>
+
+<div id="guardianList"></div>
+
+<button type="button" onclick="openGuardianEditor()">
+  + Add a Guardian
+</button>
+
+<div id="guardianEditor" hidden>
+
+  <h3 id="guardianEditorTitle">Add a Guardian</h3>
+
+  <form id="guardianForm">
+
+    <label for="guardianName">Guardian Name *</label>
+
+    <input id="guardianName"
+           placeholder="Enter full name"
+           required
+           maxlength="80">
+
+    <button type="submit">Save Guardian</button>
+
+    <button type="button"
+            class="secondary-button"
+            onclick="closeGuardianEditor()">
+      Cancel
+    </button>
+
+  </form>
+
+</div>
+
+<p id="familyStatus" role="status"></p>
+
+
+    
+  </div>
+</details>
+
+  <details class="notice dashboard-panel" open>
+    <summary>My Children</summary>
+<div class="dashboard-panel-body">
+
+    <div id="dancerList"></div>
+
+    <button onclick="openDancerEditor()">
+      + Add a Child
+    </button>
+  </div>
+</details>
+
+  <div id="dancerEditor" class="notice"
+       style="margin-top:20px" hidden>
+
+    <h3 id="editorTitle">Add a Dancer</h3>
+
+    <form id="dancerForm">
+
+      <label for="dancerName">Child Name *</label>
+      <input id="dancerName" required maxlength="80">
+
+      <label for="dancerStudio">Dance Studio (optional)</label>
+      <input id="dancerStudio" maxlength="100">
+
+      <label for="dancerTeam">Team or Company</label>
+      <input id="dancerTeam" maxlength="100">
+
+      <button type="submit">Save Dancer</button>
+
+      <button type="button"
+              onclick="closeDancerEditor()">
+        Cancel
+      </button>
+
+    </form>
+
+  </div>
+
+  <p id="dancerStatus" role="status"></p><details class="notice dashboard-panel"><summary>My Activities</summary><div class="dashboard-panel-body"><p>Manage activities for each child, including activities outside dance.</p><div id="universalActivities"></div><form id="universalForm"><label for="uaChild">Child</label><select id="uaChild" required></select><label for="uaType">Activity</label><select id="uaType" required></select><div id="uaCustomWrap" hidden><label for="uaCustom">Custom activity name</label><input id="uaCustom" maxlength="100"></div><label for="uaOrg">Team, school or instructor (optional)</label><input id="uaOrg" maxlength="100"><button type="submit">Save Activity</button><button type="button" class="secondary-button" id="uaCancel" hidden>Cancel Edit</button></form><p id="uaStatus" role="status"></p></div></details>
+    <details class="notice dashboard-panel">
+      <summary>My Competitions</summary>
+<div class="dashboard-panel-body">
+
+      <div id="competitionList">
+        <p>No competitions added yet.</p>
+      </div>
+
+      <button type="button"
+              onclick="openCompetitionEditor()">
+        + Add a Competition
+      </button>
+    </div>
+</details>
+    <div id="competitionEditor" class="notice" hidden>
+
+      <h3 id="competitionEditorTitle">Add a Competition</h3>
+
+      <form id="competitionForm" autocomplete="off">
+
+        <label for="competitionName">Competition Name <span style="color:#ff5555;">*</span></label>
+        <input id="competitionName" required maxlength="120">
+
+        <label for="competitionStartDate">Start Date <span style="color:#ff5555;">*</span></label>
+        <input type="date" id="competitionStartDate" required>
+        <p style="font-size:13px; color:#eac66b; margin-top:4px;">
+          Select or enter the actual competition start date.
+          A gray date may only be a placeholder.
+        </p>
+
+        <label for="competitionEndDate">End Date <span style="color:#ff5555;">*</span></label>
+        <input type="date" id="competitionEndDate" required>
+        <p style="font-size:13px; color:#eac66b; margin-top:4px;">
+          Select or enter the actual competition end date.
+          For a single-day competition, use the same date as the start date.
+        </p>
+        <label for="competitionVenue">Venue Name</label>
+        <input id="competitionVenue" maxlength="150">
+
+        <label for="competitionAddress">Street Address</label>
+        <input id="competitionAddress" maxlength="200">
+
+        <label for="competitionCity">City</label>
+        <input id="competitionCity" maxlength="100">
+
+        <label for="competitionState">State</label>
+        <input id="competitionState" maxlength="50">
+
+        <label for="competitionZip">ZIP Code</label>
+        <input id="competitionZip" maxlength="10">
+
+        <label for="competitionNotes">Additional Notes (Optional)</label>
+        <textarea id="competitionNotes" rows="4" maxlength="1000"></textarea>
+
+        <div class="notice" style="margin-top:20px">
+  <h3>Assign Dancers</h3>
+
+  <p>Select the dancers attending this competition.</p>
+
+  <button type="button" id="selectAllCompetitionDancers"
+          class="secondary-button">
+    Select All Dancers
+  </button>
+
+  <div id="competitionDancerList"></div>
+
+  <p id="competitionDancerCount" role="status"
+     style="color:#eac66b;"></p>
+</div>
+
+<button type="submit">Save Competition</button>
+
+        <button type="button"
+                onclick="closeCompetitionEditor()">
+          Cancel
+        </button>
+
+      </form>
+
+    </div>
+
+    <p id="competitionStatus" role="status"></p>
+  
+  <details class="notice dashboard-panel">
+    <summary>Upcoming Features</summary>
+<div class="dashboard-panel-body">
+    <p>Competition Calendar</p>
+    <p>Preparation Checklists</p>
+    <p>Costumes and Accessories</p>
+    <p>Smart Reminders</p>
+    <p>Family Readiness Dashboard</p>
+  </div>
+</details>
+
+  <details class="notice dashboard-panel" id="familyRoutines">
+    <summary>My Routines</summary>
+<div class="dashboard-panel-body">
+    <form id="routineForm">
+      <label for="routineName">Routine name</label>
+      <input id="routineName" required maxlength="100">
+      <label for="routineCostumes">Costumes and accessories</label>
+      <textarea id="routineCostumes" rows="4" maxlength="4000" placeholder="One item per line"></textarea>
+      <fieldset><legend>Assign dancers</legend><div id="routineDancerChoices"></div></fieldset>
+      <button id="routineSave">Add Routine</button>
+      <button type="button" id="routineCancel" hidden>Cancel edit</button>
+      <p id="routineStatus" role="status"></p>
+    </form>
+    <div id="familyRoutineList"></div>
+  </div>
+</details>
+  <p>
+    Development Preview: Use fictional family
+    information only. Data will be stored locally
+    in this browser.
+  </p>
+
+  <button onclick="show('home')">Home Menu</button>
+
+</section>
+
+
+  
+
+
+<section id="dancerDashboard" class="screen card" hidden>
+
+  <h2 id="individualDancerName">Dancer Dashboard</h2>
+
+  <button onclick="show('home')">Home Menu</button>
+
+  <button class="secondary-button"
+          data-dashboard-back onclick="show(dancerDashboardOrigin)">
+    Back to Parent Dashboard
+  </button>
+
+  <details class="notice dashboard-panel" open>
+
+    <summary>Dancer Profile</summary>
+<div class="dashboard-panel-body">
+
+    <p id="individualDancerStudio"></p>
+    <p id="individualDancerTeam"></p>
+
+  </div>
+</details>
+
+  <details class="notice dashboard-panel">
+
+    <summary>My Competitions</summary>
+<div class="dashboard-panel-body">
+
+<div id="individualCompetitionList">
+  <p>No competitions assigned yet.</p>
+</div>
+
+  </div>
+</details>
+
+  <details class="notice dashboard-panel">
+    <summary>My Routines</summary>
+<div class="dashboard-panel-body">
+    <div id="individualRoutineList"></div>
+  </div>
+</details>
+
+  <details class="notice dashboard-panel">
+
+    <summary>Coming Features</summary>
+<div class="dashboard-panel-body">
+
+    <p>My Competition Schedule</p>
+    <p>My Packing Checklist</p>
+    <p>My Hair and Makeup Requirements</p>
+    <p>My Smart Reminders</p>
+    <p>My Readiness Progress</p>
+
+  </div>
+</details>
+
+  <button class="secondary-button"
+          data-dashboard-back onclick="show(dancerDashboardOrigin)">
+    Back to Parent Dashboard
+  </button>
+
+  <button onclick="show('home')">Home Menu</button>
+
+</section>
+
+  <section id="dancer" class="screen card" hidden>
+
+  <h2>READY ON YOUR OWN 623</h2>
+
+  <button onclick="show('home')">Home Menu</button>
+
+  <p>Own your preparation. Own your performance.</p>
+
+  <section class="notice">
+    <h3>Choose your dancer profile</h3>
+    <div id="dancerPortalProfiles"></div>
+  </section>
+
+  <div class="notice">
+    <h3>Coming Features</h3>
+    <p>My Personal Checklist</p>
+    <p>My Dance Bag</p>
+    <p>My Reminders</p>
+    <p>My Readiness Progress</p>
+  </div>
+
+  <button onclick="show('home')">Home Menu</button>
+
+</section>
+
+<section id="routinePractice" class="screen card" hidden>
+  <button type="button" id="practiceBack">Back</button>
+  <h2 id="practiceTitle"></h2>
+  <div id="practiceControls">
+    <label for="practiceVideo">Choose a routine video</label>
+    <select id="practiceVideo"></select>
+    <div class="practicePlayers">
+      <video id="practiceReference" controls playsinline preload="metadata"></video>
+      <video id="practiceCamera" autoplay muted playsinline hidden></video>
+    </div>
+    <button type="button" id="practiceRecord">Record Practice</button>
+    <button type="button" id="practiceStop" disabled>Stop Recording</button>
+    <video id="practiceTake" controls playsinline hidden></video>
+    <button type="button" id="practiceSave" hidden>Save Practice Take</button>
+    <button type="button" id="practiceDiscard" class="secondary-button" hidden>Delete and Start Over</button>
+  </div>
+  <p id="practiceStatus" role="status"></p>
+  <h3 id="practiceTakesHeading"></h3>
+  <div id="practiceTakes"></div>
+</section>
+
+<section id="teacherPortal" class="screen card" hidden>
+  <h2>Teacher &amp; Choreographer Portal</h2>
+  <p>Use a fictional teacher name to try this preview.</p>
+  <button type="button" onclick="show('home')">Home Menu</button>
+  <form id="teacherLogin"><label for="teacherName">Teacher name</label><input id="teacherName" required maxlength="100"><button>Open Demo Workspace</button></form>
+  <div id="teacherWorkspace" hidden>
+    <form id="teacherRequestForm"><label for="teacherStudioName">Studio name</label><input id="teacherStudioName" required maxlength="100"><button>Request Access</button></form>
+    <p id="teacherStatus" role="status"></p>
+    <label for="teacherStudioPicker">Switch studio</label><select id="teacherStudioPicker"></select>
+    <h3>My Assigned Routines</h3><div id="teacherRoutineList"></div>
+  </div>
+</section>
+<section id="judgePortal" class="screen card" hidden>
+  <h2>Judge’s Portal</h2>
+  <button type="button" onclick="show('home')">Home Menu</button>
+  <p>Use fictional profiles and footage. Subscription, critique charges, and earnings are simulated.</p>
+  <label for="judgeProfilePicker">Demo judge profile</label><select id="judgeProfilePicker"></select>
+  <form id="judgeProfileForm">
+    <label for="judgeName">Display name</label><input id="judgeName" required maxlength="100">
+    <label for="judgePhoto">Headshot</label><input id="judgePhoto" type="file" accept="image/png,image/jpeg,image/webp">
+    <label for="judgeBio">Bio</label><textarea id="judgeBio" required maxlength="1200"></textarea>
+    <label for="judgeResume">Résumé</label><textarea id="judgeResume" required maxlength="4000"></textarea>
+    <label for="judgeSubscription"><input type="checkbox" id="judgeSubscription" style="width:auto"> Activate demo monthly subscription</label>
+    <button>Save Judge Profile</button>
+    <p id="judgeStatus" role="status"></p>
+  </form>
+  <h3>Critique Requests</h3><div id="judgeQueue"></div>
+</section>
+<section id="judgeDirectory" class="screen card" hidden>
+  <h2>Find a Judge</h2>
+  <button type="button" id="judgeDirectoryBack">Back</button>
+  <div id="judgeDirectoryList"></div>
+  <form id="judgeRequestForm" class="notice" hidden>
+    <h3 id="judgeRequestTitle"></h3>
+    <label for="judgeRoutineName">Routine name</label><input id="judgeRoutineName" required maxlength="100">
+    <label for="judgeVideo">Practice video</label><input id="judgeVideo" type="file" accept="video/*,.mp4,.mov,.webm,.m4v" required>
+    <label><input type="checkbox" id="judgeConsent" style="width:auto" required> I have permission to share this clip, including guardian consent for any minors shown.</label>
+    <button>Submit Demo Critique Request</button>
+  </form>
+  <p id="judgeDirectoryStatus" role="status"></p>
+  <h3>My Critique Requests</h3><div id="judgeRequestHistory"></div>
+</section>
+</main>
+
+<footer>
+  <p>READY 623 — A Project 623 Initiative</p>
+  <p>Made with He[ART]. Built with Passion.</p>
+  <p>Development Preview v0.2.21 — Expandable Family Dashboards</p>
+  <p>Prototype only. Accounts and synchronization are not active.</p>
+  <p>&copy; 2026 READY 623</p>
+</footer>
+
+<script>
+function show(id) {
+  if (id !== 'routinePractice' && practiceView) closePractice();
+  const target = document.getElementById(id);
+
+  if (!target) return;
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.hidden = true;
+  });
+
+  target.hidden = false;
+  if (id !== 'judgePortal') clearJudgePlayback();
+  if (id === 'studio') { renderStudioWorkspace(); renderStudioRoutines(); }
+  if (id === 'teacherPortal') renderTeacherWorkspace();
+  if (id === 'judgePortal') renderJudgePortal();
+  if (id === 'judgeDirectory') renderJudgeDirectory();
+  if (id === 'parent') renderFamilyRoutines();
+  if (id === 'dancer') renderDancerPortalProfiles();
+  if (id === 'dancerDashboard') {
+    const fromDancerPortal = dancerDashboardOrigin === 'dancer';
+    target.querySelectorAll('[data-dashboard-back]').forEach(button => {
+      button.textContent = fromDancerPortal ? 'Back to READY ON YOUR OWN 623' : 'Back to Parent Dashboard';
+    });
+  }
+
+  window.scrollTo(0, 0);
+}
+
+const familyStorageKey = "ready623_universal_beta_family_v001";
+
+let family = {
+  guardians: [],
+  dancers: [],
+  competitions: [],
+  routines: []
+};
+
+let editingGuardianId = null;
+
+let editingDancerId = null;
+let addingDancerForRoutine = false;
+let editingCompetitionId = null;
+let storageReadable = true;
+
+try {
+  const stored = localStorage.getItem(familyStorageKey);
+
+  if (stored) {
+    const parsed = JSON.parse(stored);
+
+    if (!parsed || !Array.isArray(parsed.dancers)) {
+      throw new Error("Invalid family data");
+    }
+
+    family = {
+  guardians: Array.isArray(parsed.guardians)
+    ? parsed.guardians
+    : typeof parsed.parentName === "string" &&
+      parsed.parentName.trim()
+      ? [{
+          id: "guardian-legacy-1",
+          name: parsed.parentName.trim()
+        }]
+      : [],
+  dancers: parsed.dancers,
+  competitions: Array.isArray(parsed.competitions)
+  ? parsed.competitions
+  : [],
+  routines: Array.isArray(parsed.routines) ? parsed.routines : [],
+  portalDemo: parsed.portalDemo
+};
+  }
+} catch (error) {
+  storageReadable = false;
+  alert("Saved family information could not be loaded.");
+}
+
+function saveFamily(nextFamily) {
+  if (!storageReadable) {
+    alert("Storage is unavailable. Existing data will not be overwritten.");
+    return false;
+  }
+
+  try {
+    localStorage.setItem(
+      familyStorageKey,
+      JSON.stringify(nextFamily)
+    );
+
+    family = nextFamily;
+    return true;
+  } catch (error) {
+    alert("Unable to save family information.");
+    return false;
+  }
+}
+
+
+function openGuardianEditor(id = null) {
+  editingGuardianId = id;
+
+  document.getElementById("guardianForm").reset();
+
+  document.getElementById("guardianEditorTitle").textContent =
+    id === null ? "Add a Guardian" : "Edit Guardian";
+
+  if (id !== null) {
+    const guardian = family.guardians.find(g => g.id === id);
+
+    if (!guardian) return;
+
+    document.getElementById("guardianName").value =
+      guardian.name;
+  }
+
+  document.getElementById("guardianEditor").hidden = false;
+  document.getElementById("guardianName").focus();
+}
+
+function closeGuardianEditor() {
+  editingGuardianId = null;
+
+  document.getElementById("guardianForm").reset();
+  document.getElementById("guardianEditor").hidden = true;
+}
+
+document.getElementById("guardianForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("guardianName").value.trim();
+
+    if (!name) {
+      alert("Please enter a Guardian Name.");
+      return;
+    }
+
+    const duplicate = family.guardians.some(g =>
+      g.id !== editingGuardianId &&
+      g.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+      alert("A guardian with this name is already listed.");
+      return;
+    }
+
+    const guardian = {
+      id: editingGuardianId ??
+        (globalThis.crypto?.randomUUID?.() ||
+        Date.now().toString() + Math.random().toString(36)),
+      name
+    };
+
+    const guardians = editingGuardianId === null
+      ? [...family.guardians, guardian]
+      : family.guardians.map(g =>
+          g.id === editingGuardianId
+            ? {...g, ...guardian}
+            : g
+        );
+
+    if (saveFamily({...family, guardians})) {
+      closeGuardianEditor();
+      renderGuardians();
+
+      document.getElementById("familyStatus").textContent =
+        "Guardian saved successfully!";
+    }
+  });
+
+function removeGuardian(id) {
+  const guardian = family.guardians.find(g => g.id === id);
+
+  if (!guardian) return;
+
+  if (family.guardians.length <= 1) {
+    alert("At least one guardian must remain.");
+    return;
+  }
+
+  if (!confirm("Remove " + guardian.name + "?")) {
+    return;
+  }
+
+  const guardians = family.guardians.filter(g => g.id !== id);
+
+  if (saveFamily({...family, guardians})) {
+
+    if (editingGuardianId === id) {
+      closeGuardianEditor();
+    }
+
+    renderGuardians();
+
+    document.getElementById("familyStatus").textContent =
+      "Guardian removed successfully.";
+  }
+}
+
+function renderGuardians() {
+  const list = document.getElementById("guardianList");
+
+  list.replaceChildren();
+
+  if (family.guardians.length === 0) {
+    list.textContent = "Please add at least one guardian.";
+    return;
+  }
+
+  family.guardians.forEach(guardian => {
+    const card = document.createElement("div");
+    card.className = "dancer-card";
+
+    const name = document.createElement("h3");
+    name.textContent = guardian.name;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit Guardian";
+    edit.className = "secondary-button";
+    edit.onclick = () => openGuardianEditor(guardian.id);
+
+    card.append(name, edit);
+
+    if (family.guardians.length > 1) {
+      const remove = document.createElement("button");
+      remove.textContent = "Remove Guardian";
+      remove.className = "danger-button";
+      remove.onclick = () => removeGuardian(guardian.id);
+
+      card.appendChild(remove);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+renderGuardians();
+
+
+function openDancerEditor(id = null) {
+  if (id === null && family.guardians.length === 0) {
+    alert("Please add at least one guardian before adding a dancer.");
+    openGuardianEditor();
+    return;
+  }
+  editingDancerId = id;
+
+  document.getElementById("dancerForm").reset();
+
+  document.getElementById("editorTitle").textContent =
+    id === null ? "Add a Dancer" : "Edit Dancer";
+
+  if (id !== null) {
+    const dancer = family.dancers.find(d => d.id === id);
+
+    if (!dancer) return;
+
+    document.getElementById("dancerName").value =
+      dancer.name;
+
+    document.getElementById("dancerStudio").value =
+      dancer.studio;
+
+    document.getElementById("dancerTeam").value =
+      dancer.team || "";
+  }
+
+  const editor = document.getElementById("dancerEditor");
+
+  editor.hidden = false;
+
+  editor.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  document.getElementById("dancerName").focus();
+}
+
+function closeDancerEditor() {
+  addingDancerForRoutine = false;
+  editingDancerId = null;
+
+  document.getElementById("dancerForm").reset();
+
+  document.getElementById("dancerEditor").hidden = true;
+}
+
+document.getElementById("dancerForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("dancerName").value.trim();
+
+    const studio =
+      document.getElementById("dancerStudio").value.trim();
+
+    const team =
+      document.getElementById("dancerTeam").value.trim();
+
+    if (!name) {
+      alert("Please complete all required fields.");
+      return;
+    }
+
+    const dancer = {
+      id: editingDancerId ??
+        (globalThis.crypto?.randomUUID?.() ||
+        Date.now().toString() + Math.random().toString(36)),
+      name,
+      studio,
+      team
+    };
+
+    const dancers = editingDancerId === null
+      ? [...family.dancers, dancer]
+      : family.dancers.map(d =>
+          d.id === editingDancerId
+            ? {...d, ...dancer}
+            : d
+        );
+
+    if (saveFamily({...family, dancers})) {
+      const returnToRoutine = addingDancerForRoutine;
+      closeDancerEditor();
+      renderDancers();
+      renderFamilyRoutines(returnToRoutine ? dancer.id : null);
+      if (returnToRoutine) {
+        routineForm.scrollIntoView({block: "center"});
+        routineStatus.textContent = "Dancer added and selected. Save your routine when ready.";
+      }
+
+      document.getElementById("dancerStatus").textContent =
+        "Dancer saved successfully!";
+    }
+  });
+
+function removeDancer(id) {
+  const dancer = family.dancers.find(d => d.id === id);
+
+  if (!dancer) return;
+
+  if (!confirm("Remove " + dancer.name + " from My Dancers?")) {
+    return;
+  }
+
+  const dancers = family.dancers.filter(d => d.id !== id);
+
+  if (saveFamily({...family, dancers})) {
+
+    if (editingDancerId === id) {
+      closeDancerEditor();
+    }
+
+    renderDancers();
+    renderFamilyRoutines();
+
+    document.getElementById("dancerStatus").textContent =
+      "Dancer removed successfully.";
+  }
+}
+
+function renderDancers() {
+  const list = document.getElementById("dancerList");
+
+  list.replaceChildren();
+
+  if (family.dancers.length === 0) {
+    list.textContent = "No dancers added yet.";
+    return;
+  }
+
+  family.dancers.forEach(dancer => {
+    const card = document.createElement("div");
+    card.className = "dancer-card";
+
+    const name = document.createElement("h3");
+    name.textContent = dancer.name;
+
+    const studio = document.createElement("p");
+    studio.textContent = "Studio: " + dancer.studio;
+
+    const team = document.createElement("p");
+    team.textContent =
+      "Team: " + (dancer.team || "Not specified");
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit Dancer";
+    edit.className = "secondary-button";
+    edit.onclick = () => openDancerEditor(dancer.id);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove Dancer";
+    remove.className = "danger-button";
+    remove.onclick = () => removeDancer(dancer.id);
+
+    const dashboard = document.createElement("button");
+dashboard.textContent = "Open Dancer Dashboard";
+dashboard.onclick = () => openDancerDashboard(dancer.id);
+
+card.append(name, studio, team, dashboard, edit, remove);
+
+    list.appendChild(card);
+  });
+}
+
+renderDancers();
+
+function renderIndividualCompetitions(dancerId) {
+  const list = document.getElementById("individualCompetitionList");
+
+  list.replaceChildren();
+
+  const assignedCompetitions = family.competitions.filter(
+    competition =>
+      Array.isArray(competition.dancerIds) &&
+      competition.dancerIds.includes(dancerId)
+  );
+
+  if (assignedCompetitions.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No competitions assigned yet.";
+    list.appendChild(message);
+    return;
+  }
+
+  assignedCompetitions.forEach(competition => {
+    const card = document.createElement("div");
+    card.className = "dancer-card";
+
+    const name = document.createElement("h3");
+    name.textContent = competition.name;
+    card.appendChild(name);
+    const countdown = document.createElement("p");
+countdown.style.color = "#eac66b";
+countdown.style.fontWeight = "bold";
+
+if (competition.startDate && competition.endDate) {
+  const now = new Date();
+
+  const today = Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const start = Date.parse(competition.startDate);
+  const end = Date.parse(competition.endDate);
+
+  const daysRemaining = Math.round(
+    (start - today) / 86400000
+  );
+
+  if (daysRemaining > 1) {
+    countdown.textContent =
+      daysRemaining + " days until competition!";
+  } else if (daysRemaining === 1) {
+    countdown.textContent = "Competition is tomorrow!";
+  } else if (daysRemaining === 0) {
+    countdown.textContent = "Competition starts today!";
+  } else if (today <= end) {
+    countdown.textContent = "Competition in progress";
+  } else {
+    countdown.textContent = "Competition completed";
+  }
+} else {
+  countdown.textContent = "Competition dates not set";
+}
+
+card.appendChild(countdown);
+
+    const addDetail = (label, value) => {
+      if (!value) return;
+
+      const detail = document.createElement("p");
+      detail.textContent = label + ": " + value;
+      card.appendChild(detail);
+    };
+
+    const formatDate = date => {
+      if (!date) return "";
+      return new Date(date + "T00:00:00")
+        .toLocaleDateString("en-US");
+    };
+
+    addDetail("Start Date", formatDate(competition.startDate));
+    addDetail("End Date", formatDate(competition.endDate));
+    addDetail("Venue", competition.venue);
+    addDetail("Street Address", competition.address);
+    addDetail("City", competition.city);
+    addDetail("State", competition.state);
+    addDetail("ZIP Code", competition.zip);
+    addDetail("Additional Notes", competition.notes);
+
+    list.appendChild(card);
+  });
+}
+
+let editingRoutineId = null;
+const routineForm = document.getElementById('routineForm');
+const routineName = document.getElementById('routineName');
+const routineCostumes = document.getElementById('routineCostumes');
+
+function costumeItems(value) {
+  const items = new Map();
+  for (const line of value.split(/\r?\n/)) {
+    const name = line.trim().replace(/\s+/g, ' ');
+    const key = name.toLowerCase();
+    if (name && !items.has(key)) items.set(key, {key, name});
+  }
+  return [...items.values()];
+}
+
+function packingChecklist(routine, dancerId, title) {
+  const form = document.createElement('form');
+  const fields = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = title;
+  fields.append(legend);
+  for (const item of costumesForDancer(routine, dancerId)) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'packedItem';
+    input.value = item.key;
+    input.style.width = 'auto';
+    input.checked = (routine.packed ?? []).some(check => check.dancerId === dancerId && check.key === item.key);
+    label.append(input, ' ' + item.name);
+    fields.append(label);
+  }
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.textContent = 'Save Packing Checklist';
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  form.append(fields, submit, status);
+  form.addEventListener('change', () => { status.textContent = 'Unsaved changes.'; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const current = family.routines.find(item => item.id === routine.id);
+    if (!current || !routineDancerIds(current).includes(dancerId)) {
+      status.textContent = 'This dancer is no longer assigned to this routine.';
+      return;
+    }
+    const selected = new Set(new FormData(form).getAll('packedItem'));
+    const packed = (current.packed ?? []).filter(check => check.dancerId !== dancerId);
+    for (const item of costumesForDancer(current, dancerId)) {
+      if (selected.has(item.key)) packed.push({dancerId, key: item.key});
+    }
+    if (saveFamily({...family, routines: family.routines.map(item =>
+      item.id === current.id ? {...item, packed} : item
+    )})) status.textContent = 'Packing checklist saved.';
+  });
+  return form;
+}
+
+const routineStatus = document.getElementById('routineStatus');
+
+function routineButton(label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', action);
+  return button;
+}
+
+function renderDancerPortalProfiles() {
+  const list = document.getElementById('dancerPortalProfiles');
+  list.replaceChildren(...family.dancers.map(dancer =>
+    routineButton(dancer.name, () => openDancerDashboard(dancer.id, 'dancer'))));
+  if (!family.dancers.length) list.textContent = 'Add a dancer in the Parent Portal first.';
+}
+
+function renderFamilyRoutines(selectedDancerId = null) {
+  const choices = document.getElementById('routineDancerChoices');
+  const checked = new Set([...choices.querySelectorAll('input:checked')].map(input => input.value));
+  choices.replaceChildren();
+  for (const dancer of family.dancers) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'dancerId';
+    input.value = dancer.id;
+    input.checked = dancer.id === selectedDancerId || checked.has(dancer.id);
+    input.style.width = 'auto';
+    label.append(input, ' ' + dancer.name);
+    choices.append(label);
+  }
+  if (!family.dancers.length) {
+    choices.append(routineButton('Add a Dancer', () => {
+      openDancerEditor();
+      addingDancerForRoutine = true;
+      document.getElementById('dancerEditor').scrollIntoView({block: 'center'});
+      document.getElementById('dancerName').focus();
+    }));
+  }
+  const list = document.getElementById('familyRoutineList');
+  list.replaceChildren();
+  for (const routine of family.routines) {
+    const card = document.createElement('article');
+    card.className = 'notice';
+    const title = document.createElement('h4');
+    title.textContent = routine.name;
+    const dancers = document.createElement('p');
+    dancers.textContent = family.dancers.filter(dancer => routineDancerIds(routine).includes(dancer.id))
+      .map(dancer => dancer.name).join(', ') || 'No current dancers assigned';
+    card.append(title, dancers);
+    if (routine.costumes?.length || routine.studio?.costumes.length) {
+      for (const dancer of family.dancers.filter(dancer => routineDancerIds(routine).includes(dancer.id))) {
+        if (costumesForDancer(routine, dancer.id).length) card.append(packingChecklist(routine, dancer.id, dancer.name + ' — Packing Checklist'));
+      }
+    }
+    card.append(routineButton('Edit Routine', () => editRoutine(routine)));
+    list.append(card);
+  }
+  if (!family.routines.length) list.textContent = 'No routines added yet.';
+}
+
+function editRoutine(routine) {
+  editingRoutineId = routine?.id ?? null;
+  routineName.value = routine?.name ?? '';
+  routineCostumes.value = (routine?.costumes ?? []).map(item => item.name).join('\n');
+  const ids = routine?.dancerIds ?? [];
+  for (const input of routineForm.querySelectorAll('[name="dancerId"]')) input.checked = ids.includes(input.value);
+  document.getElementById('routineSave').textContent = routine ? 'Save Routine' : 'Add Routine';
+  document.getElementById('routineCancel').hidden = !routine;
+  routineStatus.textContent = '';
+  if (routine) routineName.focus();
+}
+
+function renderDancerRoutines(dancerId) {
+  const list = document.getElementById('individualRoutineList');
+  const routines = family.routines.filter(routine => routineDancerIds(routine).includes(dancerId));
+  list.replaceChildren(...routines.map(routine => {
+    const card = document.createElement('section');
+    const title = document.createElement('h4');
+    title.textContent = routine.name;
+    card.append(title);
+    if (routine.studio?.dancerIds.includes(dancerId)) {
+      card.append(
+        routineButton('Practice and Record', () => openPractice(routine.id, dancerId)),
+        routineButton('My Recordings', () => openPractice(routine.id, dancerId, true))
+      );
+    }
+    if (costumesForDancer(routine, dancerId).length) card.append(packingChecklist(routine, dancerId, 'Packing Checklist'));
+    return card;
+  }));
+  if (!routines.length) list.textContent = 'No routines assigned yet.';
+}
+
+document.getElementById('routineCancel').onclick = () => editRoutine(null);
+routineForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = routineName.value.trim();
+  const dancerIds = new FormData(routineForm).getAll('dancerId');
+  const existing = family.routines.find(routine => routine.id === editingRoutineId);
+  if (!name || (!dancerIds.length && !existing?.studio?.dancerIds.length)) {
+    routineStatus.textContent = 'Enter a routine name and select at least one dancer.';
+    return;
+  }
+  const id = editingRoutineId ?? (globalThis.crypto?.randomUUID?.() || 'routine-' + Date.now());
+  const costumes = costumeItems(routineCostumes.value);
+  const next = {...existing, id, name, dancerIds, costumes};
+  next.packed = activePackingChecks(next);
+  const routines = editingRoutineId
+    ? family.routines.map(routine => routine.id === id ? next : routine)
+    : [...family.routines, next];
+  if (!saveFamily({...family, routines})) return;
+  editRoutine(null);
+  renderFamilyRoutines();
+  routineStatus.textContent = 'Routine saved.';
+});
+
+function routineDancerIds(routine) {
+  return [...new Set([...routine.dancerIds, ...(routine.studio?.dancerIds ?? [])])];
+}
+
+function costumesForDancer(routine, dancerId) {
+  const parentItems = routineDancerIds(routine).includes(dancerId) ? (routine.costumes ?? []) : [];
+  const studioItems = routine.studio?.dancerIds.includes(dancerId) ? routine.studio.costumes : [];
+  return [...new Map([...parentItems, ...studioItems].map(item => [item.key, item])).values()];
+}
+
+function activePackingChecks(routine) {
+  return (routine.packed ?? []).filter(check =>
+    costumesForDancer(routine, check.dancerId).some(item => item.key === check.key)
+  );
+}
+
+function publishStudioRoutine(routines, editingId, name, dancerIds, costumes, videos = [], files = [], workspaceId = 'preview', reviewerId = '') {
+  const normalize = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
+  const matches = routines.filter(routine => !routine.studio &&
+    normalize(routine.name) === normalize(name) && dancerIds.some(id => routine.dancerIds.includes(id)));
+  if (!editingId && matches.length > 1) return null;
+  const current = editingId
+    ? routines.find(routine => routine.id === editingId)
+    : matches.length === 1 ? matches[0] : null;
+  const next = {
+    ...(current ?? {id:globalThis.crypto?.randomUUID?.() || 'studio-routine-' + Date.now(), name, dancerIds:[], costumes:[]}),
+    studio:{name,dancerIds,costumes,videos,files,workspaceId,reviewerId}
+  };
+  if (!next.dancerIds.length && !next.costumes.length) next.name = name;
+  next.packed = activePackingChecks(next);
+  return current ? routines.map(routine => routine.id === current.id ? next : routine) : [...routines,next];
+}
+
+const studioForm = document.getElementById('studioRoutineForm');
+const studioStatus = document.getElementById('studioRoutineStatus');
+const studioName = document.getElementById('studioRoutineName');
+const studioCostumes = document.getElementById('studioCostumes');
+let editingStudioId = null;
+function renderStudioRoutines() {
+  const roster = document.getElementById('studioRoster');
+  const selected = new Set([...roster.querySelectorAll('input:checked')].map(input => input.value));
+  roster.replaceChildren();
+  for (const dancer of family.dancers) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'studioDancerId';
+    input.value = dancer.id;
+    input.checked = selected.has(dancer.id);
+    input.style.width = 'auto';
+    label.append(input, ' ' + dancer.name);
+    roster.append(label);
+  }
+  if (!family.dancers.length) roster.textContent = 'Add sample dancer profiles in the Parent Portal.';
+  const list = document.getElementById('publishedStudioRoutines');
+  list.replaceChildren();
+  for (const routine of family.routines.filter(item => item.studio && studioWorkspaceId(item) === currentStudioId)) {
+    const card = document.createElement('article');
+    const title = document.createElement('h4');
+    title.textContent = routine.studio.name;
+    const names = document.createElement('p');
+    names.textContent = family.dancers.filter(dancer => routine.studio.dancerIds.includes(dancer.id))
+      .map(dancer => dancer.name).join(', ') || 'No current dancers on roster';
+    const costumes = document.createElement('p');
+    costumes.textContent = routine.studio.costumes.map(item => item.name).join(', ');
+    card.append(title, names, costumes,
+      routineButton('Edit Studio Routine', () => editStudioRoutine(routine)),
+      routineButton('Review Practice Takes', () => openPractice(routine.id)));
+    list.append(card);
+  }
+  if (!list.children.length) list.textContent = 'No published routines yet.';
+}
+
+function editStudioRoutine(routine) {
+  editingStudioId = routine?.id ?? null;
+  studioName.value = routine?.studio.name ?? '';
+  renderStudioReviewers(routine?.studio.reviewerId ?? '');
+  document.getElementById('studioPracticeFiles').value = '';
+  const files = routine?.studio.files ?? [];
+  document.getElementById('studioAttachedVideos').textContent = files.length
+    ? 'Attached: ' + files.map(file => file.name).join(', ') : '';
+  document.getElementById('studioRoutineVideos').value = (routine?.studio.videos ?? []).join('\n');
+  studioCostumes.value = (routine?.studio.costumes ?? []).map(item => item.name).join('\n');
+  for (const input of studioForm.querySelectorAll('[name="studioDancerId"]')) {
+    input.checked = (routine?.studio.dancerIds ?? []).includes(input.value);
+  }
+  document.getElementById('studioRoutineCancel').hidden = !routine;
+  studioStatus.textContent = '';
+  if (routine) studioName.focus();
+}
+
+document.getElementById('studioRoutineCancel').onclick = () => editStudioRoutine(null);
+studioForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = studioName.value.trim();
+  const dancerIds = new FormData(studioForm).getAll('studioDancerId')
+    .filter(id => family.dancers.some(dancer => dancer.id === id));
+  if (!name || !dancerIds.length) {
+    studioStatus.textContent = 'Enter a routine name and select at least one dancer.';
+    return;
+  }
+  let videos;
+  try {
+    videos = practiceLinks(document.getElementById('studioRoutineVideos').value);
+  } catch {
+    studioStatus.textContent = 'Enter one direct HTTPS video link per line.';
+    return;
+  }
+  const selected = Array.from(document.getElementById('studioPracticeFiles').files);
+  if (selected.some(file => !file.type.startsWith('video/') && (file.type || !/\.(mp4|mov|webm|m4v)$/i.test(file.name)))) {
+    studioStatus.textContent = 'Choose video files such as MP4, MOV, or WebM.';
+    return;
+  }
+  const editingId = editingStudioId;
+  const previous = family.routines.find(routine => routine.id === editingId);
+  const added = selected.map(file => ({id:crypto.randomUUID(), name:file.name, blob:file}));
+  const files = [...(previous?.studio?.files ?? []), ...added.map(({id,name}) => ({id,name}))];
+  const costumes = costumeItems(studioCostumes.value);
+  const workspaceId = currentStudioId;
+  const reviewerId = document.getElementById('studioRoutineReviewer').value;
+  if (reviewerId && !approvedTeacher(reviewerId, workspaceId)) return;
+  if (!publishStudioRoutine(family.routines, editingId, name, dancerIds, costumes, videos, files, workspaceId, reviewerId)) {
+    studioStatus.textContent = 'More than one family routine matches. Use unique routine names before publishing.';
+    return;
+  }
+  const publishButton = document.getElementById('publishStudioRoutineButton');
+  if (publishButton.disabled) return;
+  publishButton.disabled = true;
+  try {
+    if (added.length) {
+      studioStatus.textContent = 'Saving practice videos in this browser…';
+      await practiceStorage('readwrite', store => {
+        let request;
+        for (const clip of added) request = store.add(clip);
+        return request;
+      }, 'referenceVideos');
+    }
+  } catch {
+    studioStatus.textContent = 'Could not save the selected videos. Try a smaller file.';
+    return;
+  } finally { publishButton.disabled = false; }
+  const routines = publishStudioRoutine(family.routines, editingId, name, dancerIds, costumes, videos, files, workspaceId, reviewerId);
+  if (!routines) {
+    studioStatus.textContent = 'More than one family routine matches. Use unique routine names before publishing.';
+    return;
+  }
+  if (!saveFamily({...family, routines})) return;
+  editStudioRoutine(null);
+  renderStudioRoutines();
+  studioStatus.textContent = 'Routine published to the selected dancers.';
+});
+
+let dancerDashboardOrigin = "parent";
+function openDancerDashboard(id, origin = "parent") {
+  const dancer = family.dancers.find(d => d.id === id);
+
+  if (!dancer) return;
+
+  document.getElementById("individualDancerName")
+    .textContent = dancer.name + "'s Dashboard";
+
+  document.getElementById("individualDancerStudio")
+    .textContent = "Studio: " + dancer.studio;
+
+  document.getElementById("individualDancerTeam")
+    .textContent = "Team: " + (dancer.team || "Not specified");
+
+  dancerDashboardOrigin = origin;
+  renderIndividualCompetitions(dancer.id);
+  renderDancerRoutines(dancer.id);
+
+show("dancerDashboard");
+}
+  function openCompetitionEditor(id = null) {
+  const competition = id === null
+    ? null
+    : family.competitions.find(c => c.id === id);
+
+  if (id !== null && !competition) return;
+
+  editingCompetitionId = id;
+
+  document.getElementById("competitionForm").reset();
+
+  document.getElementById("competitionStatus").textContent = "";
+
+  document.getElementById("competitionEditorTitle").textContent =
+    id === null ? "Add a Competition" : "Edit Competition";
+
+  if (competition) {
+    document.getElementById("competitionName").value =
+      competition.name;
+    document.getElementById("competitionStartDate").value =
+    competition.startDate || "";
+
+    document.getElementById("competitionEndDate").value =
+    competition.endDate || "";
+
+    document.getElementById("competitionVenue").value =
+    competition.venue || "";
+
+    document.getElementById("competitionAddress").value =
+    competition.address || "";
+
+    document.getElementById("competitionCity").value =
+    competition.city || "";
+
+    document.getElementById("competitionState").value =
+    competition.state || "";
+
+    document.getElementById("competitionZip").value =
+    competition.zip || "";
+
+    document.getElementById("competitionNotes").value =
+    competition.notes || "";
+  }
+
+  const dancerList = document.getElementById("competitionDancerList");
+const selectAllButton = document.getElementById("selectAllCompetitionDancers");
+const dancerCount = document.getElementById("competitionDancerCount");
+
+dancerList.replaceChildren();
+
+const assignedIds = Array.isArray(competition?.dancerIds)
+  ? competition.dancerIds
+  : [];
+
+const checkboxes = [];
+
+function updateDancerCount() {
+  const selected = checkboxes.filter(box => box.checked).length;
+
+  dancerCount.textContent =
+    selected + " of " + checkboxes.length + " dancers selected";
+
+  selectAllButton.textContent =
+    checkboxes.length > 0 && selected === checkboxes.length
+      ? "Deselect All Dancers"
+      : "Select All Dancers";
+
+  selectAllButton.disabled = checkboxes.length === 0;
+}
+
+family.dancers.forEach(dancer => {
+  const label = document.createElement("label");
+
+  label.style.display = "flex";
+  label.style.alignItems = "center";
+  label.style.gap = "10px";
+  label.style.padding = "8px 0";
+
+  const checkbox = document.createElement("input");
+
+  checkbox.type = "checkbox";
+  checkbox.name = "competitionDancer";
+  checkbox.value = dancer.id;
+  checkbox.checked = assignedIds.includes(dancer.id);
+  checkbox.style.width = "auto";
+  checkbox.onchange = updateDancerCount;
+
+  checkboxes.push(checkbox);
+
+  label.appendChild(checkbox);
+  label.appendChild(document.createTextNode(dancer.name));
+
+  dancerList.appendChild(label);
+});
+
+if (checkboxes.length === 0) {
+  const message = document.createElement("p");
+  message.textContent = "No dancers registered yet.";
+  dancerList.appendChild(message);
+}
+
+selectAllButton.onclick = () => {
+  const selectAll = !checkboxes.every(box => box.checked);
+
+  checkboxes.forEach(box => {
+    box.checked = selectAll;
+  });
+
+  updateDancerCount();
+};
+
+updateDancerCount();
+
+const editor = document.getElementById("competitionEditor");
+
+  editor.hidden = false;
+
+  editor.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  document.getElementById("competitionName").focus();
+}
+
+function closeCompetitionEditor() {
+  editingCompetitionId = null;
+
+  document.getElementById("competitionForm").reset();
+
+  document.getElementById("competitionEditor").hidden = true;
+}
+
+document.getElementById("competitionForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("competitionName").value.trim();
+
+    if (!name) {
+      alert("Please enter a competition name.");
+      return;
+    }
+
+    if (editingCompetitionId !== null &&
+        !family.competitions.some(c => c.id === editingCompetitionId)) {
+      alert("This competition no longer exists.");
+      closeCompetitionEditor();
+      return;
+    }
+
+    const competition = {
+      id: editingCompetitionId ??
+        (globalThis.crypto?.randomUUID?.() ||
+         Date.now().toString() + Math.random().toString(36)),
+      name,
+      startDate: document.getElementById("competitionStartDate").value,
+      endDate: document.getElementById("competitionEndDate").value,
+      venue: document.getElementById("competitionVenue").value.trim(),
+      address: document.getElementById("competitionAddress").value.trim(),
+      city: document.getElementById("competitionCity").value.trim(),
+      state: document.getElementById("competitionState").value.trim(),
+      zip: document.getElementById("competitionZip").value.trim(),
+      notes: document.getElementById("competitionNotes").value.trim(),
+      dancerIds: Array.from(
+        document.querySelectorAll(
+          '#competitionDancerList input[name="competitionDancer"]:checked'
+        ),
+        checkbox => checkbox.value
+      )
+    };
+if (!competition.startDate || !competition.endDate) {
+  alert("Please enter both competition dates.");
+  return;
+}
+
+if (competition.endDate < competition.startDate) {
+  alert("The end date cannot be earlier than the start date.");
+  return;
+}
+    const competitions = editingCompetitionId === null
+      ? [...family.competitions, competition]
+      : family.competitions.map(c =>
+          c.id === editingCompetitionId
+            ? {...c, ...competition}
+            : c
+        );
+
+    if (saveFamily({...family, competitions})) {
+      closeCompetitionEditor();
+      renderCompetitions();
+
+      document.getElementById("competitionStatus").textContent =
+        "Competition saved successfully!";
+    }
+  });
+
+function removeCompetition(id) {
+  const competition =
+    family.competitions.find(c => c.id === id);
+
+  if (!competition) return;
+
+  if (!confirm("Remove " + competition.name +
+      " from My Competitions?")) {
+    return;
+  }
+
+  const competitions =
+    family.competitions.filter(c => c.id !== id);
+
+  if (saveFamily({...family, competitions})) {
+
+    if (editingCompetitionId === id) {
+      closeCompetitionEditor();
+    }
+
+    renderCompetitions();
+
+    document.getElementById("competitionStatus").textContent =
+      "Competition removed successfully!";
+  }
+}
+
+function renderCompetitions() {
+  const list = document.getElementById("competitionList");
+
+  list.replaceChildren();
+
+  if (family.competitions.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No competitions added yet.";
+    list.appendChild(message);
+    return;
+  }
+
+  [...family.competitions]
+  .sort((a, b) =>
+    (a.startDate || "9999-12-31").localeCompare(
+      b.startDate || "9999-12-31"
+    )
+  )
+  .forEach(competition => {
+    const card = document.createElement("div");
+    card.className = "dancer-card";
+
+    const name = document.createElement("h3");
+    name.textContent = competition.name;
+    card.appendChild(name);
+
+    const countdown = document.createElement("p");
+    countdown.style.color = "#eac66b";
+    countdown.style.fontWeight = "bold";
+
+    if (competition.startDate && competition.endDate) {
+      const now = new Date();
+
+      const today = Date.UTC(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+      );
+
+      const start = Date.parse(competition.startDate);
+      const end = Date.parse(competition.endDate);
+
+      const daysRemaining = Math.round(
+        (start - today) / 86400000
+      );
+
+      if (daysRemaining > 1) {
+        countdown.textContent =
+          daysRemaining + " days until competition!";
+      } else if (daysRemaining === 1) {
+        countdown.textContent = "Competition is tomorrow!";
+      } else if (daysRemaining === 0) {
+        countdown.textContent = "Competition starts today!";
+      } else if (today <= end) {
+        countdown.textContent = "Competition in progress";
+      } else {
+        countdown.textContent = "Competition completed";
+      }
+    } else {
+      countdown.textContent = "Competition dates not set";
+    }
+
+    card.appendChild(countdown);
+    const addDetail = (label, value) => {
+      if (!value) return;
+      const detail = document.createElement("p");
+      detail.textContent = label + ": " + value;
+      card.appendChild(detail);
+    };
+
+    const formatDate = (date) => {
+      if (!date) return "";
+      return new Date(date + "T00:00:00")
+        .toLocaleDateString("en-US");
+    };
+
+    addDetail("Start Date", formatDate(competition.startDate));
+    addDetail("End Date", formatDate(competition.endDate));
+    addDetail("Venue", competition.venue);
+    addDetail("Street Address", competition.address);
+    addDetail("City", competition.city);
+    addDetail("State", competition.state);
+    addDetail("ZIP Code", competition.zip);
+    addDetail("Additional Notes", competition.notes);
+
+const assignedDancers = family.dancers.filter(
+  dancer =>
+    Array.isArray(competition.dancerIds) &&
+    competition.dancerIds.includes(dancer.id)
+);
+
+const assignmentHeading = document.createElement("h4");
+assignmentHeading.style.color = "#eac66b";
+assignmentHeading.textContent =
+  "Assigned Dancers (" + assignedDancers.length + ")";
+
+card.appendChild(assignmentHeading);
+
+if (assignedDancers.length === 0) {
+  const message = document.createElement("p");
+  message.textContent = "No dancers assigned yet.";
+  card.appendChild(message);
+} else {
+  assignedDancers.forEach(dancer => {
+    const detail = document.createElement("p");
+    detail.textContent = "✓ " + dancer.name;
+    card.appendChild(detail);
+  });
+}
+    if (competition.address && competition.city && competition.state) {
+  const destination = [
+    competition.address,
+    competition.city,
+    competition.state,
+    competition.zip
+  ].filter(Boolean).join(", ");
+
+  const encodedDestination = encodeURIComponent(destination);
+
+  const directionsButton = document.createElement("button");
+  directionsButton.type = "button";
+  directionsButton.className = "secondary-button";
+  directionsButton.textContent = "Get Directions";
+
+  const directionsMenu = document.createElement("div");
+  directionsMenu.hidden = true;
+
+  const directionsTitle = document.createElement("p");
+  directionsTitle.textContent = "Choose your preferred navigation app:";
+  directionsMenu.appendChild(directionsTitle);
+
+  const navigationOptions = [
+    {
+      name: "Apple Maps",
+      url: "https://maps.apple.com/?daddr=" + encodedDestination
+    },
+    {
+      name: "Google Maps",
+      url: "https://www.google.com/maps/dir/?api=1&destination=" + encodedDestination
+    },
+    {
+      name: "Waze",
+      url: "https://waze.com/ul?q=" + encodedDestination + "&navigate=yes"
+    }
+  ];
+
+  navigationOptions.forEach(option => {
+    const mapButton = document.createElement("button");
+    mapButton.type = "button";
+    mapButton.className = "secondary-button";
+    mapButton.textContent = option.name;
+
+    mapButton.onclick = () => {
+      window.open(option.url, "_blank", "noopener,noreferrer");
+    };
+
+    directionsMenu.appendChild(mapButton);
+  });
+
+  directionsButton.onclick = () => {
+    directionsMenu.hidden = !directionsMenu.hidden;
+    directionsButton.textContent = directionsMenu.hidden
+      ? "Get Directions"
+      : "Hide Navigation Options";
+  };
+
+  card.appendChild(directionsButton);
+  card.appendChild(directionsMenu);
+}
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "secondary-button";
+    editButton.textContent = "Edit Competition";
+    editButton.onclick = () =>
+      openCompetitionEditor(competition.id);
+
+    card.appendChild(editButton);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "danger-button";
+    removeButton.textContent = "Remove Competition";
+    removeButton.onclick = () =>
+      removeCompetition(competition.id);
+
+    card.appendChild(removeButton);
+
+    list.appendChild(card);
+  });
+}
+
+renderCompetitions();
+function practiceLinks(text) {
+  const links = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+    const url = new URL(line);
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid video URL');
+    return url.href;
+  });
+  return [...new Set(links)];
+}
+
+const practiceEl = id => document.getElementById(id);
+let practiceView;
+let practiceDb;
+function practiceStorage(mode, operation, storeName = 'takes') {
+  practiceDb ??= new Promise((resolve, reject) => {
+    const request = indexedDB.open('ready623-practice-preview', 3);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('takes')) {
+        db.createObjectStore('takes', {keyPath:'id'}).createIndex('routine', 'routineId');
+      }
+      if (!db.objectStoreNames.contains('referenceVideos')) db.createObjectStore('referenceVideos', {keyPath:'id'});
+      db.createObjectStore('judgeMedia', {keyPath:'id'});
+    };
+    request.onsuccess = () => {
+      request.result.onversionchange = () => { request.result.close(); practiceDb = undefined; };
+      resolve(request.result);
+    };
+    request.onerror = () => reject(request.error);
+  }).catch(error => { practiceDb = undefined; throw error; });
+  return practiceDb.then(db => new Promise((resolve, reject) => {
+    const transaction = db.transaction(storeName, mode);
+    const request = operation(transaction.objectStore(storeName));
+    transaction.oncomplete = () => resolve(request.result);
+    transaction.onabort = () => reject(transaction.error || new Error('Storage unavailable'));
+  }));
+}
+
+function practiceNotice(message) {
+  practiceEl('practiceStatus').textContent = message;
+}
+
+function practiceUrl(view, blob) {
+  const url = URL.createObjectURL(blob);
+  view.urls.push(url);
+  return url;
+}
+
+function closePractice() {
+  const view = practiceView;
+  practiceView = undefined;
+  clearTimeout(view.timer);
+  if (view.recorder?.state === 'recording') view.recorder.stop();
+  view.stream?.getTracks().forEach(track => track.stop());
+  for (const id of ['practiceReference','practiceCamera','practiceTake']) {
+    const video = practiceEl(id);
+    video.pause();
+    video.srcObject = null;
+    video.removeAttribute('src');
+    video.load();
+  }
+  practiceEl('practiceTakes').replaceChildren();
+  if (view.referenceUrl) URL.revokeObjectURL(view.referenceUrl);
+  if (view.takeUrl) URL.revokeObjectURL(view.takeUrl);
+  view.urls.forEach(url => URL.revokeObjectURL(url));
+}
+
+function openPractice(routineId, dancerId = null, recordingsOnly = false, teacherReview = false) {
+  const routine = family.routines.find(row => row.id === routineId);
+  const studio = routine?.studio;
+  if (!studio || (dancerId && !studio.dancerIds.includes(dancerId)) || (teacherReview && !teacherCanReview(routine))) return;
+  if (practiceView) closePractice();
+  const view = {routineId, dancerId, teacherReview, urls:[]};
+  practiceView = view;
+  const clips = [
+    ...(studio.files ?? []).map(file => ({id:file.id, label:file.name})),
+    ...(studio.videos ?? []).map((url,index) => ({url,label:'Video link ' + (index+1)}))
+  ];
+  view.clips = clips;
+  const hasVideos = clips.length > 0;
+  practiceEl('practiceControls').hidden = !dancerId || !hasVideos || recordingsOnly;
+  practiceEl('practiceTitle').textContent = studio.name +
+    (dancerId ? (recordingsOnly ? ' — My Recordings' : ' — Practice') : ' — Critique Requests');
+  const heading = practiceEl('practiceTakesHeading');
+  heading.textContent = 'My Recordings · ' + studio.name;
+  heading.hidden = !dancerId || recordingsOnly;
+  practiceEl('practiceCamera').hidden = true;
+  practiceEl('practiceTake').hidden = true;
+  practiceEl('practiceSave').hidden = true;
+  practiceEl('practiceSave').disabled = false;
+  practiceEl('practiceDiscard').hidden = true;
+  practiceEl('practiceDiscard').disabled = false;
+  practiceEl('practiceRecord').disabled = false;
+  practiceEl('practiceStop').disabled = true;
+  const picker = practiceEl('practiceVideo');
+  picker.replaceChildren(...clips.map((clip,index) => new Option(clip.label, String(index))));
+  if (dancerId && hasVideos && !recordingsOnly) loadPracticeReference(view, 0);
+  practiceNotice(dancerId && !hasVideos && !recordingsOnly
+    ? 'Your studio has not added a practice video for this routine yet.'
+    : 'Preview recordings and critiques stay in this browser. Use sample footage.');
+  show('routinePractice');
+  renderPracticeTakes(view);
+}
+
+async function renderPracticeTakes(view) {
+  const list = practiceEl('practiceTakes');
+  const generation = view.renderGeneration = (view.renderGeneration ?? 0) + 1;
+  list.textContent = 'Loading practice takes…';
+  try {
+    const rows = await practiceStorage('readonly', store => store.index('routine').getAll(view.routineId));
+    if (practiceView !== view || view.renderGeneration !== generation) return;
+    const roster = family.routines.find(routine => routine.id === view.routineId)?.studio?.dancerIds ?? [];
+    const visible = rows.filter(row => roster.includes(row.dancerId) &&
+      (view.dancerId ? row.dancerId === view.dancerId : row.sent));
+    list.replaceChildren();
+    for (const row of visible.sort((a,b) => b.createdAt.localeCompare(a.createdAt))) {
+      const card = document.createElement('article');
+      card.className = 'notice';
+      const heading = document.createElement('h3');
+      const name = family.dancers.find(dancer => dancer.id === row.dancerId)?.name || 'Dancer';
+      heading.textContent = name + ' · ' + new Date(row.createdAt).toLocaleString();
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.src = practiceUrl(view, row.blob);
+      card.append(heading, video);
+      if (row.feedback) {
+        const feedback = document.createElement('p');
+        feedback.textContent = 'Studio feedback: ' + row.feedback;
+        card.append(feedback);
+      }
+      if (view.dancerId) {
+        let send;
+        const remove = routineButton('Delete Take', async () => {
+          const warning = row.sent
+            ? 'Delete this take and remove it from the studio critique list?'
+            : 'Delete this saved practice take?';
+          if (practiceView !== view || !confirm(warning)) return;
+          remove.disabled = true;
+          if (send) send.disabled = true;
+          try {
+            await practiceStorage('readwrite', store => store.delete(row.id));
+            if (practiceView === view) {
+              practiceNotice('Take deleted.');
+              await renderPracticeTakes(view);
+            }
+          } catch {
+            if (practiceView === view) practiceNotice('Could not delete the take. Try again.');
+            remove.disabled = false;
+            if (send) send.disabled = false;
+          }
+        });
+        if (row.sent) {
+          card.append(document.createTextNode('Sent for critique'));
+        } else {
+          send = routineButton('Send to Studio for Critique', async () => {
+            remove.disabled = true;
+            try { await updatePracticeTake(view, {...row, sent:true}, send); }
+            finally { remove.disabled = false; }
+          });
+          card.append(send);
+        }
+        card.append(remove);
+      } else {
+        const label = document.createElement('label');
+        label.textContent = 'Studio feedback';
+        const field = document.createElement('textarea');
+        field.maxLength = 1000;
+        field.value = row.feedback ?? '';
+        label.append(field);
+        const button = routineButton('Save Feedback', () => {
+          if (field.value.trim()) updatePracticeTake(view, {...row,feedback:field.value.trim()}, button);
+        });
+        card.append(label,button);
+      }
+      list.append(card);
+    }
+    if (!visible.length) list.textContent = view.dancerId ? 'No saved takes yet.' : 'No takes submitted for critique yet.';
+  } catch {
+    if (practiceView === view) list.textContent = 'Practice recordings could not be opened in this browser.';
+  }
+}
+
+async function updatePracticeTake(view, row, button) {
+  if (practiceView !== view) return;
+  button.disabled = true;
+  const savingNewTake = button === practiceEl('practiceSave');
+  if (savingNewTake) {
+    practiceEl('practiceDiscard').disabled = true;
+    practiceEl('practiceRecord').disabled = true;
+  }
+  try {
+    if (savingNewTake) {
+      await practiceStorage('readwrite', store => store.add(row));
+    } else {
+      await practiceStorage('readwrite', store => {
+        const request = store.get(row.id);
+        request.onsuccess = () => {
+          if (!request.result) {
+            store.transaction.abort();
+            return;
+          }
+          const patch = view.dancerId ? {sent:true} : {feedback:row.feedback};
+          store.put({...request.result, ...patch});
+        };
+        return request;
+      });
+    }
+    if (practiceView !== view) return;
+    if (savingNewTake) clearPracticeTake(view);
+    practiceNotice(view.dancerId ? (row.sent ? 'Sent for critique in this demo.' : 'Practice take saved.') : 'Feedback saved.');
+    await renderPracticeTakes(view);
+  } catch {
+    if (practiceView === view) practiceNotice('Could not save. Check available browser storage and try again.');
+  } finally {
+    if (practiceView === view) {
+      button.disabled = false;
+      if (savingNewTake) {
+        practiceEl('practiceDiscard').disabled = false;
+        practiceEl('practiceRecord').disabled = false;
+      }
+    }
+  }
+}
+
+async function loadPracticeReference(view, index) {
+  const clip = view?.clips[index];
+  if (!clip || practiceView !== view) return;
+  const request = view.referenceRequest = (view.referenceRequest ?? 0) + 1;
+  const player = practiceEl('practiceReference');
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  if (view.referenceUrl) URL.revokeObjectURL(view.referenceUrl);
+  view.referenceUrl = undefined;
+  if (clip.url) {
+    player.src = clip.url;
+    return;
+  }
+  try {
+    const saved = await practiceStorage('readonly', store => store.get(clip.id), 'referenceVideos');
+    if (practiceView !== view || view.referenceRequest !== request) return;
+    if (!saved?.blob) throw new Error('Video not available');
+    view.referenceUrl = URL.createObjectURL(saved.blob);
+    player.src = view.referenceUrl;
+  } catch {
+    if (practiceView === view && view.referenceRequest === request) {
+      practiceNotice('This practice video is unavailable in this browser.');
+    }
+  }
+}
+practiceEl('practiceVideo').onchange = event => loadPracticeReference(practiceView, Number(event.target.value));
+practiceEl('practiceBack').onclick = () => {
+  const dancerId = practiceView?.dancerId;
+  if (dancerId) openDancerDashboard(dancerId, dancerDashboardOrigin);
+  else show(practiceView?.teacherReview ? 'teacherPortal' : 'studio');
+};
+practiceEl('practiceRecord').onclick = async () => {
+  const view = practiceView;
+  if (!view?.dancerId || view.recorder?.state === 'recording') return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    practiceNotice('Camera recording is unavailable in this browser.');
+    return;
+  }
+  const start = practiceEl('practiceRecord');
+  start.disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    if (practiceView !== view) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    view.stream = stream;
+    const recorder = view.recorder = new MediaRecorder(stream);
+    const chunks = [];
+    let failed = false;
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    recorder.onerror = () => {
+      failed = true;
+      if (practiceView === view) practiceNotice('Recording failed. Try again.');
+    };
+    recorder.onstop = () => {
+      clearTimeout(view.timer);
+      stream.getTracks().forEach(track => track.stop());
+      if (practiceView !== view) return;
+      practiceEl('practiceCamera').hidden = true;
+      practiceEl('practiceStop').disabled = true;
+      start.disabled = false;
+      if (failed || !chunks.length) {
+        practiceNotice('No practice video was captured. Try again.');
+        return;
+      }
+      view.take = {
+        id:crypto.randomUUID(), routineId:view.routineId, dancerId:view.dancerId,
+        blob:new Blob(chunks,{type:recorder.mimeType || chunks[0].type}),
+        createdAt:new Date().toISOString(), sent:false
+      };
+      const preview = practiceEl('practiceTake');
+      view.takeUrl = URL.createObjectURL(view.take.blob);
+      preview.src = view.takeUrl;
+      preview.hidden = false;
+      practiceEl('practiceSave').hidden = false;
+      practiceEl('practiceDiscard').hidden = false;
+      practiceNotice('Review your take and save it when ready.');
+    };
+    recorder.start();
+    const camera = practiceEl('practiceCamera');
+    camera.srcObject = stream;
+    camera.hidden = false;
+    clearPracticeTake(view);
+    practiceEl('practiceStop').disabled = false;
+    view.timer = setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); },180000);
+    practiceNotice('Recording for up to 3 minutes. The reference video can keep playing.');
+  } catch {
+    view.stream?.getTracks().forEach(track => track.stop());
+    if (practiceView === view) {
+      start.disabled = false;
+      practiceNotice('Camera access failed. Check your browser permissions and try again.');
+    }
+  }
+};
+practiceEl('practiceStop').onclick = () => {
+  if (practiceView?.recorder?.state === 'recording') practiceView.recorder.stop();
+};
+function clearPracticeTake(view) {
+  view.take = undefined;
+  const preview = practiceEl('practiceTake');
+  preview.pause();
+  preview.removeAttribute('src');
+  preview.load();
+  preview.hidden = true;
+  if (view.takeUrl) URL.revokeObjectURL(view.takeUrl);
+  view.takeUrl = undefined;
+  practiceEl('practiceSave').hidden = true;
+  practiceEl('practiceDiscard').hidden = true;
+}
+
+practiceEl('practiceDiscard').onclick = () => {
+  const view = practiceView;
+  if (!view?.take || practiceEl('practiceDiscard').disabled) return;
+  clearPracticeTake(view);
+  practiceNotice('Take deleted. Press Record Practice to start again.');
+  practiceEl('practiceRecord').focus();
+};
+
+practiceEl('practiceSave').onclick = event => {
+  const view = practiceView;
+  if (view?.take) updatePracticeTake(view,view.take,event.currentTarget);
+};
+window.addEventListener('pagehide', () => { if (practiceView) closePractice(); });
+
+const portalEl = id => document.getElementById(id);
+const demoStudio = {id:'preview',name:'Preview Studio'};
+let currentStudioId = demoStudio.id;
+let currentTeacherId = '';
+let teacherStudioId = '';
+let currentJudgeId = '';
+let directoryOrigin = 'parent';
+let requestedJudgeId = '';
+let judgePlaybackUrl;
+const normalizedPortalName = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
+const demoData = () => family.portalDemo ?? {studios:[demoStudio],memberships:[],judges:[],requests:[]};
+const writeDemo = patch => saveFamily({...family, portalDemo:{...demoData(), ...patch}});
+
+function studioWorkspaceId(routine) {
+  return routine.studio?.workspaceId ?? demoStudio.id;
+}
+function approvedTeacher(teacherId, studioId) {
+  return demoData().memberships.some(link => link.teacherId === teacherId && link.studioId === studioId && link.approved);
+}
+function teacherCanReview(routine) {
+  return Boolean(currentTeacherId && routine?.studio?.reviewerId === currentTeacherId &&
+    studioWorkspaceId(routine) === teacherStudioId && approvedTeacher(currentTeacherId, teacherStudioId));
+}
+function portalMessage(container, message) {
+  container.replaceChildren();
+  container.textContent = message;
+}
+function portalHeading(tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  return element;
+}
+function renderStudioReviewers(selected = '') {
+  const teachers = demoData().memberships.filter(link => link.studioId === currentStudioId && link.approved);
+  const picker = portalEl('studioRoutineReviewer');
+  picker.replaceChildren(new Option('Studio review queue',''),
+    ...teachers.map(link => new Option(link.teacherName,link.teacherId)));
+  picker.value = teachers.some(link => link.teacherId === selected) ? selected : '';
+}
+function renderStudioWorkspace() {
+  const data = demoData();
+  const picker = portalEl('previewStudio');
+  picker.replaceChildren(...data.studios.map(studio => new Option(studio.name,studio.id)));
+  picker.value = currentStudioId;
+  renderStudioReviewers(portalEl('studioRoutineReviewer').value);
+  const list = portalEl('teacherRequests');
+  const pending = data.memberships.filter(link => link.studioId === currentStudioId && !link.approved);
+  portalMessage(list, pending.length ? '' : 'No pending teacher access requests.');
+  for (const link of pending) {
+    const row = document.createElement('article');
+    row.append(portalHeading('p',link.teacherName), routineButton('Approve Access', () => {
+      const memberships = demoData().memberships.map(item =>
+        item.studioId === link.studioId && item.teacherId === link.teacherId ? {...item,approved:true} : item);
+      if (writeDemo({memberships})) renderStudioWorkspace();
+    }));
+    list.append(row);
+  }
+}
+portalEl('previewStudio').onchange = event => {
+  currentStudioId = event.target.value;
+  editStudioRoutine(null);
+  renderStudioWorkspace();
+  renderStudioRoutines();
+};
+portalEl('previewStudioForm').onsubmit = event => {
+  event.preventDefault();
+  const field = portalEl('previewStudioName');
+  const name = field.value.trim();
+  if (!name) return;
+  const studios = demoData().studios;
+  let studio = studios.find(item => normalizedPortalName(item.name) === normalizedPortalName(name));
+  if (!studio) {
+    studio = {id:crypto.randomUUID(),name};
+    if (!writeDemo({studios:[...studios,studio]})) return;
+  }
+  currentStudioId = studio.id;
+  event.target.reset();
+  editStudioRoutine(null);
+  renderStudioWorkspace();
+  renderStudioRoutines();
+};
+portalEl('teacherLogin').onsubmit = event => {
+  event.preventDefault();
+  currentTeacherId = normalizedPortalName(portalEl('teacherName').value);
+  teacherStudioId = '';
+  renderTeacherWorkspace();
+};
+portalEl('teacherRequestForm').onsubmit = event => {
+  event.preventDefault();
+  const data = demoData();
+  const name = normalizedPortalName(portalEl('teacherStudioName').value);
+  const studio = data.studios.find(item => normalizedPortalName(item.name) === name);
+  const status = portalEl('teacherStatus');
+  if (!currentTeacherId || !studio) {
+    status.textContent = 'Studio not found. Add it in the Studio Portal first.';
+    return;
+  }
+  if (data.memberships.some(item => item.teacherId === currentTeacherId && item.studioId === studio.id)) {
+    status.textContent = 'You already requested access to this studio.';
+    return;
+  }
+  const link = {teacherId:currentTeacherId,teacherName:portalEl('teacherName').value.trim(),studioId:studio.id,approved:false};
+  if (writeDemo({memberships:[...data.memberships,link]})) {
+    event.target.reset();
+    renderTeacherWorkspace();
+  }
+};
+portalEl('teacherStudioPicker').onchange = event => {
+  teacherStudioId = event.target.value;
+  renderTeacherWorkspace();
+};
+function renderTeacherWorkspace() {
+  portalEl('teacherWorkspace').hidden = !currentTeacherId;
+  if (!currentTeacherId) return;
+  const data = demoData();
+  const links = data.memberships.filter(link => link.teacherId === currentTeacherId);
+  const available = data.studios.filter(studio => links.some(link => link.studioId === studio.id && link.approved));
+  if (!available.some(studio => studio.id === teacherStudioId)) teacherStudioId = available[0]?.id ?? '';
+  const picker = portalEl('teacherStudioPicker');
+  picker.replaceChildren(...available.map(studio => new Option(studio.name,studio.id)));
+  picker.value = teacherStudioId;
+  const pending = data.studios.filter(studio => links.some(link => link.studioId === studio.id && !link.approved));
+  portalEl('teacherStatus').textContent = pending.length
+    ? 'Awaiting studio approval: ' + pending.map(studio => studio.name).join(', ') : '';
+  const list = portalEl('teacherRoutineList');
+  const routines = family.routines.filter(teacherCanReview);
+  portalMessage(list, routines.length ? '' : 'No routines assigned in this studio.');
+  for (const routine of routines) {
+    const row = document.createElement('article');
+    row.append(portalHeading('h4',routine.studio.name), portalHeading('p',
+      family.dancers.filter(dancer => routine.studio.dancerIds.includes(dancer.id)).map(dancer => dancer.name).join(', ')),
+      routineButton('Review Practice Takes', () => openPractice(routine.id, null, false, true)));
+    list.append(row);
+  }
+}
+
+function renderJudgeProfileFields() {
+  const judge = demoData().judges.find(item => item.id === currentJudgeId);
+  for (const [id, value] of [['judgeName',judge?.name],['judgeBio',judge?.bio],['judgeResume',judge?.resume]]) {
+    portalEl(id).value = value ?? '';
+  }
+  portalEl('judgePhoto').value = '';
+  portalEl('judgeSubscription').checked = Boolean(judge?.active);
+}
+function renderJudgePortal() {
+  const data = demoData();
+  const picker = portalEl('judgeProfilePicker');
+  picker.replaceChildren(new Option('Create a fictional judge profile',''), ...data.judges.map(judge => new Option(judge.name,judge.id)));
+  picker.value = currentJudgeId;
+  renderJudgeQueue();
+}
+portalEl('judgeProfilePicker').onchange = event => {
+  clearJudgePlayback();
+  currentJudgeId = event.target.value;
+  renderJudgeProfileFields();
+  renderJudgeQueue();
+};
+function readJudgePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+portalEl('judgeProfileForm').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  if (button.disabled) return;
+  const id = currentJudgeId || crypto.randomUUID();
+  const name = portalEl('judgeName').value.trim();
+  const bio = portalEl('judgeBio').value.trim();
+  const resume = portalEl('judgeResume').value.trim();
+  const active = portalEl('judgeSubscription').checked;
+  const file = portalEl('judgePhoto').files[0];
+  const status = portalEl('judgeStatus');
+  if (!name || !bio || !resume) {
+    status.textContent = 'Enter a name, bio, and résumé.';
+    return;
+  }
+  if (file && (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 500000)) {
+    status.textContent = 'Choose a PNG, JPEG, or WebP headshot under 500 KB.';
+    return;
+  }
+  button.disabled = true;
+  try {
+    const previous = demoData().judges.find(item => item.id === id);
+    const photo = file ? await readJudgePhoto(file) : previous?.photo ?? '';
+    const judge = {id,name,bio,resume,photo,active};
+    const judges = demoData().judges;
+    const next = previous ? judges.map(item => item.id === id ? judge : item) : [...judges,judge];
+    if (!writeDemo({judges:next})) return;
+    currentJudgeId = id;
+    renderJudgePortal();
+    renderJudgeProfileFields();
+    status.textContent = 'Judge profile saved.';
+  } catch {
+    status.textContent = 'Could not read the headshot.';
+  } finally { button.disabled = false; }
+};
+
+function directoryRequester() {
+  return directoryOrigin === 'studio' ? 'studio:' + currentStudioId : 'family:preview';
+}
+function openJudgeDirectory(origin) {
+  directoryOrigin = origin;
+  requestedJudgeId = '';
+  portalEl('judgeRequestForm').reset();
+  portalEl('judgeRequestForm').hidden = true;
+  portalEl('judgeDirectoryStatus').textContent = '';
+  show('judgeDirectory');
+}
+portalEl('judgeDirectoryBack').onclick = () => show(directoryOrigin);
+function renderJudgeDirectory() {
+  const data = demoData();
+  const list = portalEl('judgeDirectoryList');
+  const judges = data.judges.filter(judge => judge.active);
+  portalMessage(list, judges.length ? '' : 'No subscribed demo judges yet.');
+  for (const judge of judges) {
+    const card = document.createElement('article');
+    card.className = 'notice';
+    if (judge.photo && /^data:image\/(?:jpeg|png|webp);base64,/.test(judge.photo)) {
+      const image = document.createElement('img');
+      image.src = judge.photo;
+      image.alt = judge.name + ' headshot';
+      image.width = 120;
+      image.height = 120;
+      image.style.objectFit = 'cover';
+      card.append(image);
+    }
+    const resume = portalHeading('p',judge.resume);
+    resume.style.whiteSpace = 'pre-wrap';
+    card.append(portalHeading('h3',judge.name), portalHeading('p',judge.bio),
+      portalHeading('h4','Résumé'), resume, routineButton('Request Critique', () => {
+        requestedJudgeId = judge.id;
+        portalEl('judgeRequestForm').reset();
+        portalEl('judgeRequestTitle').textContent = 'Request a critique from ' + judge.name;
+        portalEl('judgeRequestForm').hidden = false;
+        portalEl('judgeRoutineName').focus();
+      }));
+    list.append(card);
+  }
+  const history = portalEl('judgeRequestHistory');
+  const requests = data.requests.filter(request => request.requester === directoryRequester());
+  portalMessage(history, requests.length ? '' : 'No critique requests yet.');
+  for (const request of requests) {
+    const judge = data.judges.find(item => item.id === request.judgeId);
+    history.append(portalHeading('h4',request.title), portalHeading('p',(judge?.name ?? 'Judge') + ' · ' + request.status));
+    if (request.feedback) history.append(portalHeading('p',request.feedback));
+  }
+}
+portalEl('judgeRequestForm').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  const status = portalEl('judgeDirectoryStatus');
+  const judgeId = requestedJudgeId;
+  const title = portalEl('judgeRoutineName').value.trim();
+  const blob = portalEl('judgeVideo').files[0];
+  if (button.disabled || !title || !blob || !portalEl('judgeConsent').checked ||
+    !demoData().judges.some(judge => judge.id === judgeId && judge.active)) return;
+  if (!blob.type.startsWith('video/') && (blob.type || !/\.(mp4|mov|webm|m4v)$/i.test(blob.name))) {
+    status.textContent = 'Choose a video file such as MP4, MOV, or WebM.';
+    return;
+  }
+  const request = {id:crypto.randomUUID(),judgeId,title,requester:directoryRequester(),status:'Requested'};
+  button.disabled = true;
+  try {
+    await practiceStorage('readwrite', store => store.add({id:request.id,blob}), 'judgeMedia');
+    if (!writeDemo({requests:[...demoData().requests,request]})) {
+      await practiceStorage('readwrite', store => store.delete(request.id), 'judgeMedia');
+      return;
+    }
+    if (portalEl('judgeDirectory').hidden || requestedJudgeId !== judgeId) return;
+    form.reset();
+    form.hidden = true;
+    requestedJudgeId = '';
+    status.textContent = 'Demo request sent. No payment was taken.';
+    renderJudgeDirectory();
+  } catch {
+    status.textContent = 'Could not save the clip in this browser.';
+  } finally { button.disabled = false; }
+};
+function clearJudgePlayback() {
+  if (judgePlaybackUrl) URL.revokeObjectURL(judgePlaybackUrl);
+  judgePlaybackUrl = undefined;
+}
+function changeJudgeRequest(id, expected, patch) {
+  const data = demoData();
+  const request = data.requests.find(item => item.id === id);
+  if (!request || request.judgeId !== currentJudgeId || request.status !== expected ||
+    !data.judges.some(judge => judge.id === currentJudgeId && judge.active)) return false;
+  return writeDemo({requests:data.requests.map(item => item.id === id ? {...item,...patch} : item)});
+}
+function renderJudgeQueue() {
+  clearJudgePlayback();
+  const data = demoData();
+  const judge = data.judges.find(item => item.id === currentJudgeId);
+  const list = portalEl('judgeQueue');
+  if (!judge?.active) {
+    portalMessage(list,'Activate the demo monthly subscription to review requests.');
+    return;
+  }
+  const requests = data.requests.filter(request => request.judgeId === judge.id);
+  portalMessage(list, requests.length ? '' : 'No critique requests for this judge.');
+  list.append(portalHeading('p','Completed paid demo critiques: ' + requests.filter(request => request.status === 'Complete').length));
+  for (const request of requests) {
+    const card = document.createElement('article');
+    card.className = 'notice';
+    card.append(portalHeading('h4',request.title), portalHeading('p',request.status));
+    if (request.status === 'Requested') {
+      card.append(routineButton('Accept Paid Demo Critique', () => {
+        if (changeJudgeRequest(request.id,'Requested',{status:'Accepted'})) renderJudgeQueue();
+      }));
+    } else {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.style.width = '100%';
+      video.hidden = true;
+      card.append(routineButton('Open Practice Video', async () => {
+        try {
+          const clip = await practiceStorage('readonly', store => store.get(request.id), 'judgeMedia');
+          if (!clip?.blob) throw new Error('Clip missing');
+          if (portalEl('judgePortal').hidden || currentJudgeId !== judge.id || !card.isConnected) return;
+          for (const player of list.querySelectorAll('video')) {
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+            player.hidden = true;
+          }
+          clearJudgePlayback();
+          judgePlaybackUrl = URL.createObjectURL(clip.blob);
+          video.src = judgePlaybackUrl;
+          video.hidden = false;
+        } catch {
+          if (card.isConnected) portalEl('judgeStatus').textContent = 'Practice video unavailable in this browser.';
+        }
+      }),video);
+      if (request.status === 'Accepted') {
+        const label = portalHeading('label','Practice feedback');
+        const input = document.createElement('textarea');
+        input.maxLength = 4000;
+        label.append(input);
+        card.append(label,routineButton('Deliver Feedback', () => {
+          if (input.value.trim() && changeJudgeRequest(request.id,'Accepted',{status:'Complete',feedback:input.value.trim()})) renderJudgeQueue();
+        }));
+      } else card.append(portalHeading('p',request.feedback));
+    }
+    list.append(card);
+  }
+}
+
+
+const uaTypes = ["Acting Lessons","Baseball","Basketball","Cheerleading","Dance","Dance Team","Football","Gymnastics","Karate","Lacrosse","Music Lessons","Musical Theater","Soccer","Softball","Swimming","Tennis","Voice Lessons","Volleyball","Wrestling"];
+const ua = id => document.getElementById(id);
+let uaEditing = null;
+function uaOption(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
+function uaRows(child){return Array.isArray(child.activities)?child.activities:child.studio?[{id:'legacy-dance',name:'Dance',org:child.studio,archived:false}]:[];}
+function uaReset(){uaEditing=null;ua('universalForm').reset();ua('uaCustomWrap').hidden=true;ua('uaCustom').required=false;ua('uaCancel').hidden=true;ua('uaChild').disabled=false;}
+function uaRender(){
+ const select=ua('uaChild'), previous=select.value;
+ select.replaceChildren(uaOption('','Select child'),...family.dancers.map(c=>uaOption(c.id,c.name)));
+ if(family.dancers.some(c=>String(c.id)===previous))select.value=previous;
+ const list=ua('universalActivities');list.replaceChildren();
+ if(!family.dancers.length)list.textContent='Add a child in My Children first.';
+ for(const child of family.dancers){
+  const details=document.createElement('details');details.className='dancer-card';
+  const title=document.createElement('summary');title.textContent=child.name+' · '+uaRows(child).filter(a=>!a.archived).length+' active';details.append(title);
+  for(const a of uaRows(child)){
+   const row=document.createElement('div');const p=document.createElement('p');p.textContent=a.name+(a.org?' — '+a.org:'')+(a.archived?' (Archived)':'');row.append(p);
+   const edit=document.createElement('button');edit.type='button';edit.className='secondary-button';edit.textContent='Edit activity';edit.onclick=()=>{uaEditing={childId:child.id,id:a.id};select.value=child.id;select.disabled=true;ua('uaType').value=uaTypes.includes(a.name)?a.name:'Other';ua('uaCustom').value=uaTypes.includes(a.name)?'':a.name;ua('uaOrg').value=a.org||'';ua('uaType').onchange();ua('uaCancel').hidden=false;ua('uaType').focus();};
+   const archive=document.createElement('button');archive.type='button';archive.className='secondary-button';archive.textContent=a.archived?'Restore':'Archive';archive.onclick=()=>{if(uaSave(child.id,uaRows(child).map(x=>x.id===a.id?{...x,archived:!x.archived}:x))){uaReset();uaRender();}};row.append(edit,archive);details.append(row);
+  }list.append(details);
+ }
+}
+function uaSave(id,activities){return saveFamily({...family,dancers:family.dancers.map(c=>c.id===id?{...c,activities}:c)});}
+ua('uaType').replaceChildren(uaOption('','Select activity'),...uaTypes.map(x=>uaOption(x,x)),uaOption('Other','Other — Create My Own'));
+ua('uaType').onchange=()=>{const custom=ua('uaType').value==='Other';ua('uaCustomWrap').hidden=!custom;ua('uaCustom').required=custom;};
+ua('uaCancel').onclick=uaReset;
+ua('universalForm').onsubmit=e=>{e.preventDefault();const child=family.dancers.find(c=>String(c.id)===ua('uaChild').value);const type=ua('uaType').value;const name=(type==='Other'?ua('uaCustom').value:type).trim();const org=ua('uaOrg').value.trim();if(!child||!name)return;const rows=uaRows(child);const id=uaEditing?.id;if(rows.some(a=>a.id!==id&&!a.archived&&a.name.toLowerCase()===name.toLowerCase()&&(a.org||'').toLowerCase()===org.toLowerCase())){ua('uaStatus').textContent='This activity is already listed.';return;}const next=id?rows.map(a=>a.id===id?{...a,name,org}:a):[...rows,{id:globalThis.crypto?.randomUUID?.()||Date.now().toString()+Math.random(),name,org,archived:false}];if(uaSave(child.id,next)){uaReset();uaRender();ua('uaStatus').textContent='Activity saved.';}};
+const uaOriginalRender=renderDancers;
+renderDancers=function(){uaOriginalRender();uaReset();uaRender();};
+uaRender();
+
+</script>
+
+</body>
+</html>

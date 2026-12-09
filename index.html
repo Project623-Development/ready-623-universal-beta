@@ -9,7 +9,7 @@
 <title>READY 623 Universal Beta</title>
 
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./ready-icon.svg">
+<link rel="icon" type="image/svg+xml" href="./ready-icon.svg">
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="READY Beta">
@@ -199,7 +199,7 @@ body{background:linear-gradient(145deg,#090909,#242424)} .card,.dancer-card,form
 <body>
 
 <header>
-  <h1><img src="./ready-universal-logo.png" alt="READY 623 Universal" style="display:block;width:min(100%,600px);height:auto;margin:auto" onerror="this.replaceWith(document.createTextNode(this.alt))"></h1><p style="color:#eac66b;font-weight:bold">UNIVERSAL BETA 0.3</p><p>Testing edition — use fictional family information.</p>
+  <h1><img src="./ready-universal-logo.png" alt="READY 623 Universal" style="display:block;width:min(100%,600px);height:auto;margin:auto" onerror="this.onerror=null;this.src='./ready-icon.svg'"></h1><p style="color:#eac66b;font-weight:bold">UNIVERSAL BETA 0.4</p><p>Testing edition — use fictional family information.</p>
   <p class="tagline">
     Every Child. Every Activity. Every Victory.
   </p>
@@ -2663,13 +2663,13 @@ function renderJudgeQueue() {
 const uaTypes = ["Acting Lessons","Baseball","Basketball","Cheerleading","Dance","Dance Team","Football","Gymnastics","Karate","Lacrosse","Music Lessons","Musical Theater","Soccer","Softball","Swimming","Tennis","Voice Lessons","Volleyball","Wrestling"];
 
 const uaTemplates={"Acting Lessons":["Script","Rehearsed lines","Class materials"],"Baseball":["Glove","Bat","Helmet","Uniform"],"Basketball":["Basketball shoes","Uniform","Practice drills"],"Cheerleading":["Uniform","Cheer shoes","Routine practice"],"Dance":["Costume","Dance shoes","Routine practice"],"Dance Team":["Team uniform","Dance shoes","Routine practice"],"Football":["Required protective equipment","Uniform","Play review"],"Gymnastics":["Training attire","Coach-required equipment","Routine practice"],"Karate":["Gi","Belt","Kata practice"],"Lacrosse":["Stick","Required protective equipment","Uniform"],"Music Lessons":["Instrument","Sheet music","Practice piece"],"Musical Theater":["Script","Songs rehearsed","Costume or rehearsal attire"],"Soccer":["Cleats","Shin guards","Uniform"],"Softball":["Glove","Bat","Helmet","Uniform"],"Swimming":["Swimsuit","Goggles","Towel"],"Tennis":["Racket","Court shoes","Practice drills"],"Voice Lessons":["Sheet music","Song practice","Water"],"Volleyball":["Court shoes","Uniform","Coach-required equipment"],"Wrestling":["Wrestling shoes","Required protective equipment","Training attire"]};
-function uaChecklist(a){return Array.isArray(a.checklist)?a.checklist:[...(Object.hasOwn(uaTemplates,a.name)?uaTemplates[a.name]:["Activity materials","Practice assignment"]), "Confirm schedule and arrival time"].map((label,i)=>({id:"default-"+i,label,done:false}));}
+function uaChecklist(a){return Array.isArray(a.checklist)?a.checklist:[...(Object.prototype.hasOwnProperty.call(uaTemplates,a.name)?uaTemplates[a.name]:["Activity materials","Practice assignment"]), "Confirm schedule and arrival time"].map((label,i)=>({id:"default-"+i,label,done:false}));}
 function uaPreparation(child,a){
  const section=document.createElement("details");section.className="notice";
  const summary=document.createElement("summary");section.append(summary);
  const items=uaChecklist(a);
  const progress=document.createElement("progress");progress.max=100;progress.style.width="100%";section.append(progress);
- const refresh=()=>{const pct=items.length?Math.round(items.filter(x=>x.done).length/items.length*100):0;summary.textContent="Preparation · "+pct+"%"+(pct===100?" ✓":"");progress.value=pct;progress.style.accentColor=pct===100?"#36b878":"#eac66b";};
+ const refresh=()=>{const pct=items.length?Math.round(items.filter(x=>x.done).length/items.length*100):0;summary.textContent="Preparation · "+pct+"%"+(pct===100?" 👍":"");progress.value=pct;progress.style.accentColor=pct===100?"#36b878":"#eac66b";};
  const persist=next=>{const latest=family.dancers.find(c=>c.id===child.id);if(!latest)return false;return uaSave(child.id,uaRows(latest).map(x=>x.id===a.id?{...x,checklist:next}:x));};
  for(const item of items){const label=document.createElement("label");label.style.display="block";label.style.padding="10px 0";const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.done;cb.onchange=()=>{const next=items.map(x=>x.id===item.id?{...x,done:cb.checked}:x);if(persist(next)){item.done=cb.checked;refresh();}else cb.checked=item.done;};label.append(cb,document.createTextNode(" "+item.label));section.append(label);}
  const input=document.createElement("input");input.placeholder="Add preparation item";input.maxLength=100;input.style.width="100%";input.setAttribute("aria-label","New preparation item");const add=document.createElement("button");add.type="button";add.textContent="+ Add checklist item";add.onclick=()=>{const label=input.value.trim();if(!label||items.some(x=>x.label.toLowerCase()===label.toLowerCase()))return;if(persist([...items,{id:globalThis.crypto?.randomUUID?.()||String(Date.now()),label,done:false}])){const latest=family.dancers.find(c=>c.id===child.id);const activity=uaRows(latest).find(x=>x.id===a.id);const replacement=uaPreparation(latest,activity);replacement.open=true;section.replaceWith(replacement);}};section.append(input,add);refresh();return section;

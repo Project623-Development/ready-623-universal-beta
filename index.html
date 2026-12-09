@@ -198,7 +198,7 @@ form textarea:focus {
 <body>
 
 <header>
-  <h1>READY 623</h1><p style="color:#eac66b;font-weight:bold">UNIVERSAL BETA</p><p>Testing edition — use fictional family information.</p>
+  <h1>READY 623</h1><p style="color:#eac66b;font-weight:bold">UNIVERSAL BETA 0.2</p><p>Testing edition — use fictional family information.</p>
   <p class="tagline">
     Every Child. Every Activity. Every Victory.
   </p>
@@ -2660,6 +2660,20 @@ function renderJudgeQueue() {
 
 
 const uaTypes = ["Acting Lessons","Baseball","Basketball","Cheerleading","Dance","Dance Team","Football","Gymnastics","Karate","Lacrosse","Music Lessons","Musical Theater","Soccer","Softball","Swimming","Tennis","Voice Lessons","Volleyball","Wrestling"];
+
+const uaTemplates={"Acting Lessons":["Script","Rehearsed lines","Class materials"],"Baseball":["Glove","Bat","Helmet","Uniform"],"Basketball":["Basketball shoes","Uniform","Practice drills"],"Cheerleading":["Uniform","Cheer shoes","Routine practice"],"Dance":["Costume","Dance shoes","Routine practice"],"Dance Team":["Team uniform","Dance shoes","Routine practice"],"Football":["Required protective equipment","Uniform","Play review"],"Gymnastics":["Training attire","Coach-required equipment","Routine practice"],"Karate":["Gi","Belt","Kata practice"],"Lacrosse":["Stick","Required protective equipment","Uniform"],"Music Lessons":["Instrument","Sheet music","Practice piece"],"Musical Theater":["Script","Songs rehearsed","Costume or rehearsal attire"],"Soccer":["Cleats","Shin guards","Uniform"],"Softball":["Glove","Bat","Helmet","Uniform"],"Swimming":["Swimsuit","Goggles","Towel"],"Tennis":["Racket","Court shoes","Practice drills"],"Voice Lessons":["Sheet music","Song practice","Water"],"Volleyball":["Court shoes","Uniform","Coach-required equipment"],"Wrestling":["Wrestling shoes","Required protective equipment","Training attire"]};
+function uaChecklist(a){return Array.isArray(a.checklist)?a.checklist:[...(Object.hasOwn(uaTemplates,a.name)?uaTemplates[a.name]:["Activity materials","Practice assignment"]), "Confirm schedule and arrival time"].map((label,i)=>({id:"default-"+i,label,done:false}));}
+function uaPreparation(child,a){
+ const section=document.createElement("details");section.className="notice";
+ const summary=document.createElement("summary");section.append(summary);
+ const items=uaChecklist(a);
+ const progress=document.createElement("progress");progress.max=100;progress.style.width="100%";section.append(progress);
+ const refresh=()=>{const pct=items.length?Math.round(items.filter(x=>x.done).length/items.length*100):0;summary.textContent="Preparation · "+pct+"%"+(pct===100?" ✓":"");progress.value=pct;progress.style.accentColor=pct===100?"#36b878":"#eac66b";};
+ const persist=next=>{const latest=family.dancers.find(c=>c.id===child.id);if(!latest)return false;return uaSave(child.id,uaRows(latest).map(x=>x.id===a.id?{...x,checklist:next}:x));};
+ for(const item of items){const label=document.createElement("label");label.style.display="block";label.style.padding="10px 0";const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.done;cb.onchange=()=>{const next=items.map(x=>x.id===item.id?{...x,done:cb.checked}:x);if(persist(next)){item.done=cb.checked;refresh();}else cb.checked=item.done;};label.append(cb,document.createTextNode(" "+item.label));section.append(label);}
+ const input=document.createElement("input");input.placeholder="Add preparation item";input.maxLength=100;input.style.width="100%";input.setAttribute("aria-label","New preparation item");const add=document.createElement("button");add.type="button";add.textContent="+ Add checklist item";add.onclick=()=>{const label=input.value.trim();if(!label||items.some(x=>x.label.toLowerCase()===label.toLowerCase()))return;if(persist([...items,{id:globalThis.crypto?.randomUUID?.()||String(Date.now()),label,done:false}])){const latest=family.dancers.find(c=>c.id===child.id);const activity=uaRows(latest).find(x=>x.id===a.id);const replacement=uaPreparation(latest,activity);replacement.open=true;section.replaceWith(replacement);}};section.append(input,add);refresh();return section;
+}
+
 const ua = id => document.getElementById(id);
 let uaEditing = null;
 function uaOption(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
@@ -2677,7 +2691,7 @@ function uaRender(){
   for(const a of uaRows(child)){
    const row=document.createElement('div');const p=document.createElement('p');p.textContent=a.name+(a.org?' — '+a.org:'')+(a.archived?' (Archived)':'');row.append(p);
    const edit=document.createElement('button');edit.type='button';edit.className='secondary-button';edit.textContent='Edit activity';edit.onclick=()=>{uaEditing={childId:child.id,id:a.id};select.value=child.id;select.disabled=true;ua('uaType').value=uaTypes.includes(a.name)?a.name:'Other';ua('uaCustom').value=uaTypes.includes(a.name)?'':a.name;ua('uaOrg').value=a.org||'';ua('uaType').onchange();ua('uaCancel').hidden=false;ua('uaType').focus();};
-   const archive=document.createElement('button');archive.type='button';archive.className='secondary-button';archive.textContent=a.archived?'Restore':'Archive';archive.onclick=()=>{if(uaSave(child.id,uaRows(child).map(x=>x.id===a.id?{...x,archived:!x.archived}:x))){uaReset();uaRender();}};row.append(edit,archive);details.append(row);
+   const archive=document.createElement('button');archive.type='button';archive.className='secondary-button';archive.textContent=a.archived?'Restore':'Archive';archive.onclick=()=>{if(uaSave(child.id,uaRows(child).map(x=>x.id===a.id?{...x,archived:!x.archived}:x))){uaReset();uaRender();}};row.append(edit,archive);if(!a.archived)row.append(uaPreparation(child,a));details.append(row);
   }list.append(details);
  }
 }
@@ -2685,7 +2699,7 @@ function uaSave(id,activities){return saveFamily({...family,dancers:family.dance
 ua('uaType').replaceChildren(uaOption('','Select activity'),...uaTypes.map(x=>uaOption(x,x)),uaOption('Other','Other — Create My Own'));
 ua('uaType').onchange=()=>{const custom=ua('uaType').value==='Other';ua('uaCustomWrap').hidden=!custom;ua('uaCustom').required=custom;};
 ua('uaCancel').onclick=uaReset;
-ua('universalForm').onsubmit=e=>{e.preventDefault();const child=family.dancers.find(c=>String(c.id)===ua('uaChild').value);const type=ua('uaType').value;const name=(type==='Other'?ua('uaCustom').value:type).trim();const org=ua('uaOrg').value.trim();if(!child||!name)return;const rows=uaRows(child);const id=uaEditing?.id;if(rows.some(a=>a.id!==id&&!a.archived&&a.name.toLowerCase()===name.toLowerCase()&&(a.org||'').toLowerCase()===org.toLowerCase())){ua('uaStatus').textContent='This activity is already listed.';return;}const next=id?rows.map(a=>a.id===id?{...a,name,org}:a):[...rows,{id:globalThis.crypto?.randomUUID?.()||Date.now().toString()+Math.random(),name,org,archived:false}];if(uaSave(child.id,next)){uaReset();uaRender();ua('uaStatus').textContent='Activity saved.';}};
+ua('universalForm').onsubmit=e=>{e.preventDefault();const child=family.dancers.find(c=>String(c.id)===ua('uaChild').value);const type=ua('uaType').value;const name=(type==='Other'?ua('uaCustom').value:type).trim();const org=ua('uaOrg').value.trim();if(!child||!name)return;const rows=uaRows(child);const id=uaEditing?.id;if(rows.some(a=>a.id!==id&&!a.archived&&a.name.toLowerCase()===name.toLowerCase()&&(a.org||'').toLowerCase()===org.toLowerCase())){ua('uaStatus').textContent='This activity is already listed.';return;}const next=id?rows.map(a=>a.id===id?{...a,name,org,checklist:a.name===name?a.checklist:undefined}:a):[...rows,{id:globalThis.crypto?.randomUUID?.()||Date.now().toString()+Math.random(),name,org,archived:false}];if(uaSave(child.id,next)){uaReset();uaRender();ua('uaStatus').textContent='Activity saved.';}};
 const uaOriginalRender=renderDancers;
 renderDancers=function(){uaOriginalRender();uaReset();uaRender();};
 uaRender();
